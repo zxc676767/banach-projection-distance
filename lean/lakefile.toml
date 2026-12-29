@@ -1,0 +1,5 @@
+name = "BanachProjection"
+defaultTargets = ["BanachProjection", "BanachProjection.Audit"]
+
+[[lean_lib]]
+name = "BanachProjection"
