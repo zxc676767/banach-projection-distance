@@ -57,15 +57,15 @@ Der\k{e}gowska and Lewandowska (\texttt{arXiv:2610.06141}, 2026) proved that eve
 \[
   d\bigl(V, \ell_\infty^{\dim V}\bigr) \le \frac{\lambda(V)}{4 - 3\lambda(V)},
 \]
-and conjectured that the codimension restriction can be removed altogether. We establish four completely self-contained results resolving this conjecture in dimension $2$ and extending it across arbitrary codimensions.
+and conjectured that the codimension restriction can be removed altogether. We establish five completely self-contained results resolving this conjecture in dimension $2$, sharpening it strictly in dimension $2$ and codimension $1$, and extending it across arbitrary dimensions and codimensions.
 
-First, we prove a universal sharp geometric inequality linking the self-perimeter $L(X) := \perim_X(\partial B_X)$ of any $2$-dimensional real Banach space $X$ to its Banach--Mazur distance to $\ell_1^2$:
+First, we prove two universal sharp geometric inequalities linking the self-perimeter $L(X) := \perim_X(\partial B_X)$ of any $2$-dimensional real Banach space $X$ to its Banach--Mazur distance to $\ell_1^2$: a completely elementary bound $L(X) \le 6 + 2/d(X, \ell_1^2)$ and, via Asplund's theorem $d(X, \ell_1^2) \le 3/2$, the strictly stronger linear refinement
 \[
-  L(X) \le 6 + \frac{2}{d(X, \ell_1^2)},
+  L(X) \le 10 - 2\,d(X, \ell_1^2) \le 6 + \frac{2}{d(X, \ell_1^2)},
 \]
-with equality if and only if $X \cong \ell_1^2$. Combining this with an elementary four-line trace-duality proof of $\lambda(V) \ge 8/L(V^*)$ yields $\lambda(V) \ge 4d/(3d+1)$ and thereby resolves the Der\k{e}gowska--Lewandowska conjecture completely for \emph{every} $2$-dimensional real Banach space $V$---including all $2$-dimensional subspaces of $\ell_\infty^N$ of arbitrary codimension $N - 2 \ge 1$ as well as non-polyhedral subspaces of $C(K)$.
+each with equality if and only if $X \cong \ell_1^2$. Combined with an elementary four-line trace-duality proof of $\lambda(V) \ge 8/L(V^*)$, this resolves the Der\k{e}gowska--Lewandowska conjecture completely for \emph{every} $2$-dimensional real Banach space $V$---of arbitrary codimension in $\ell_\infty^N$ or non-polyhedral in $C(K)$---and establishes the strictly stronger pole-free bound $d(V, \ell_\infty^2) \le 5 - 4/\lambda(V) < \lambda(V)/(4 - 3\lambda(V))$ for all $\lambda(V) \in (1, 4/3)$ (slope $4$ at $\lambda = 1$).
 
-Second, we give a five-line direct matrix proof of $\lambda(\ker f) \ge 2 - 2\|f\|_\infty$ for every hyperplane $V = \ker(f) \subset \ell_\infty^N$ ($\|f\|_1 = 1$), yielding the strictly sharper universal estimate $d(V, \ell_\infty^{N-1}) \le \lambda(V)/(2 - \lambda(V))$ for all $\lambda(V) < 2$. Third, we prove arbitrary-codimension closure under $\ell_\infty$-direct sums together with explicit distance and stability bounds for diagonally-dominant annihilator subspaces of arbitrary codimension $k$. Fourth, we determine exact closed-form invariants for the one-parameter symmetric-octagon family $O(s) \subset \ell_\infty^4$ ($s \in [\sqrt{2}, 2]$), proving $\lambda(O(s)) = s/(s^2 - 2s + 2) = 8/L(O(s)^*)$ identically across the continuum. All core algebraic and discrete-analytic certificates are formally verified in zero-dependency Lean~4.16.0.
+Second, we give a five-line direct matrix proof of $\lambda(\ker f) \ge 2 - 2\|f\|_\infty$ for every hyperplane $V = \ker(f) \subset \ell_\infty^N$ ($\|f\|_1 = 1$), yielding $d(V, \ell_\infty^{N-1}) \le \lambda(V)/(2 - \lambda(V))$ for all $\lambda(V) < 2$ (slope $2$ at $\lambda = 1$). Third, we prove arbitrary-codimension closure under $\ell_\infty$-direct sums together with explicit distance and stability bounds for diagonally-dominant annihilator subspaces of arbitrary codimension $k$. Fourth, we determine exact closed-form invariants for the symmetric-octagon family $O(s) \subset \ell_\infty^4$ ($s \in [\sqrt{2}, 2]$), proving $\lambda(O(s)) = s/(s^2 - 2s + 2) = 8/L(O(s)^*)$ identically. Fifth, for the arbitrary-dimension $m \ge 3$, arbitrary-codimension $m(m-1)$ hyperoctahedral truncated cubes $Q_m(s) \subset \ell_\infty^{m^2}$, Rudin averaging over the hyperoctahedral group $B_m$ yields the exact phase transition $\lambda(Q_m(s)) = \min\bigl(2/s,\, 2 - 1/(m-1)\bigr)$ across $s \in [1, 2]$, with $d(Q_m(s), \ell_\infty^m) = \lambda(Q_m(s)) = 2/s$ identically for all $s \in [(2m-2)/(2m-3), 2]$. All $28$ core algebraic and discrete-analytic certificates are formally verified in zero-dependency Lean~4.16.0.
 \end{abstract}
 
 \maketitle
@@ -78,9 +78,13 @@ In October 2026, Der\k{e}gowska and Lewandowska~\cite{DeregowskaLewandowska2026}
 \begin{equation}\label{eq:DL-conj}
   d\bigl(V, \ell_\infty^{\dim V}\bigr) \le \frac{\lambda(V)}{4 - 3\lambda(V)},
 \end{equation}
-and conjectured that the codimension assumption can be removed---namely, that~\eqref{eq:DL-conj} holds for \emph{every} subspace $V \subset \ell_\infty^N$ of arbitrary dimension and codimension satisfying $\lambda(V) < 4/3$. The threshold $4/3$ is natural: the $2$-dimensional regular hexagonal space $H_3 = \{x \in \ell_\infty^3 : x_1 + x_2 + x_3 = 0\}$ satisfies $\lambda(H_3) = 4/3$, the maximum absolute projection constant among all $2$-dimensional real Banach spaces~\cite{Grunbaum1960,ChalmersLewicki2010}.
+and conjectured that the codimension assumption can be removed---namely, that~\eqref{eq:DL-conj} holds for \emph{every} subspace $V \subset \ell_\infty^N$ of arbitrary dimension and codimension satisfying $\lambda(V) < 4/3$. The threshold $4/3$ is natural: the $2$-dimensional regular hexagonal space $H_3 = \{x \in \ell_\infty^3 : x_1 + x_2 + x_3 = 0\}$ satisfies $\lambda(H_3) = 4/3$, the maximum absolute projection constant among all $2$-dimensional real Banach spaces~\cite{Grunbaum1960}. In a subsequent December 2026 preprint~\cite{DeregowskaLewandowska2026b}, Der\k{e}gowska and Lewandowska established a general dimension-independent linear stability rate near $\lambda = 1$: for every $n$-dimensional real Banach space $V$ with $\lambda(V) \le 1 + \varepsilon$ ($0 \le \varepsilon < 1/21$),
+\[
+  d(V, \ell_\infty^n) \le 1 + \frac{22\varepsilon}{1 - 21\varepsilon},
+\]
+which exhibits slope $22$ at $\lambda = 1$ and diverges at $\lambda = 22/21 \approx 1.0476$.
 
-In this paper we resolve the Der\k{e}gowska--Lewandowska conjecture completely in dimension $2$ for \emph{arbitrary codimension} (and indeed for arbitrary, possibly non-polyhedral, $2$-dimensional real Banach spaces), establish a strictly sharper universal codimension-$1$ bound valid up to $\lambda(V) < 2$, construct arbitrary-codimension and arbitrary-dimension families satisfying~\eqref{eq:DL-conj}, and analyze an exact one-parameter family of symmetric octagons witnessing quantitative sharpness. Every proof is completely self-contained.
+In this paper we resolve the Der\k{e}gowska--Lewandowska conjecture~\eqref{eq:DL-conj} completely in dimension $2$ for \emph{arbitrary codimension} (and for arbitrary, possibly non-polyhedral, $2$-dimensional real Banach spaces), obtain a strictly stronger pole-free bound with slope $4$ at $\lambda = 1$ valid for all $2$-dimensional spaces, establish a strictly sharper universal codimension-$1$ bound with slope $2$ at $\lambda = 1$ valid up to $\lambda(V) < 2$, construct arbitrary-codimension and arbitrary-dimension families satisfying~\eqref{eq:DL-conj}, analyze an exact one-parameter family of symmetric octagons witnessing quantitative sharpness, and determine the exact projection constant and Banach--Mazur distance phase transition for the arbitrary-dimension, arbitrary-codimension hyperoctahedral truncated cubes $Q_m(s) \subset \ell_\infty^{m^2}$.
 
 \subsection{Statement of Main Theorems}
 
@@ -90,36 +94,48 @@ For a $2$-dimensional real Banach space $X = (\R^2, \|\cdot\|_X)$ with closed un
 \]
 where the supremum is taken over all cyclically ordered finite partitions $z_0, z_1, \dots, z_m = z_0$ of $\partial B_X$. By Go\l\k{a}b's theorem~\cite{Golab1932}, $6 \le L(X) \le 8$, with $L(X) = 8$ if and only if $B_X$ is a parallelogram ($X \cong \ell_1^2 \cong \ell_\infty^2$). Our first theorem refines Go\l\k{a}b's upper bound quantitatively in terms of $d(X, \ell_1^2)$ and yields the complete resolution of~\eqref{eq:DL-conj} in dimension $2$.
 
-\begin{theorem}[Self-Perimeter--Distance Inequality and Resolution in Dimension $2$]\label{thm:dim2}
+\begin{theorem}[Self-Perimeter--Distance Inequalities and Resolution in Dimension $2$]\label{thm:dim2}
 Let $V$ be any $2$-dimensional real Banach space, let $X = V^*$ be its dual, and set $d := d(V, \ell_\infty^2) = d(X, \ell_1^2)$. Then:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
-  \item \emph{(Universal Self-Perimeter Bound.)} The dual self-perimeter satisfies
+  \item \emph{(Universal Self-Perimeter Bounds.)} The dual self-perimeter satisfies the completely self-contained bound
   \begin{equation}\label{eq:self-perim}
     L(X) \le 6 + \frac{2}{d(X, \ell_1^2)} = 6 + \frac{2}{d(V, \ell_\infty^2)},
   \end{equation}
-  with equality if and only if $V \cong \ell_\infty^2$ (equivalently $d = 1$ and $L(X) = 8$).
+  and, invoking Asplund's theorem $d(X, \ell_1^2) \le 3/2$~\cite{Asplund1960}, the strictly stronger linear inequality
+  \begin{equation}\label{eq:self-perim-lin}
+    L(X) \le 10 - 2\,d(X, \ell_1^2) \le 6 + \frac{2}{d(X, \ell_1^2)},
+  \end{equation}
+  with exact gap $(6 + 2/d) - (10 - 2d) = 2(d - 1)^2/d > 0$ for all $d > 1$. In both~\eqref{eq:self-perim} and~\eqref{eq:self-perim-lin}, equality holds if and only if $V \cong \ell_\infty^2$ (equivalently $d = 1$ and $L(X) = 8$).
   \item \emph{(Trace-Duality Lower Bound.)} The absolute projection constant satisfies
   \begin{equation}\label{eq:trace-lower}
     \lambda(V) \ge \frac{8}{L(V^*)}.
   \end{equation}
-  \item \emph{(Complete Resolution in Dimension $2$.)} For every $2$-dimensional real Banach space $V$,
+  \item \emph{(Complete Resolution and Sharper Bound in Dimension $2$.)} For every $2$-dimensional real Banach space $V$,
   \begin{equation}\label{eq:lam-vs-d}
-    \lambda(V) \ge \frac{4d}{3d + 1}.
+    \lambda(V) \ge \frac{4}{5 - d} \ge \frac{4d}{3d + 1},
   \end{equation}
-  In particular, whenever $\lambda(V) < 4/3$,
+  and consequently the pole-free Banach--Mazur estimate
+  \begin{equation}\label{eq:dim2-stronger}
+    d(V, \ell_\infty^2) \le 5 - \frac{4}{\lambda(V)} = \frac{5\lambda(V) - 4}{\lambda(V)}
+  \end{equation}
+  holds unconditionally for all $2$-dimensional real Banach spaces $V$ (writing $\lambda(V) = 1 + \varepsilon$, this reads $d(V, \ell_\infty^2) \le 1 + 4\varepsilon/(1 + \varepsilon) \le 1 + 4\varepsilon$, with slope $4$ at $\lambda = 1$ and finite value $2$ at $\lambda = 4/3$). In particular, whenever $\lambda(V) < 4/3$,
   \begin{equation}\label{eq:dim2-DL}
-    d(V, \ell_\infty^2) \le \frac{\lambda(V)}{4 - 3\lambda(V)}.
+    d(V, \ell_\infty^2) \le 5 - \frac{4}{\lambda(V)} \le \frac{\lambda(V)}{4 - 3\lambda(V)},
+  \end{equation}
+  with strict inequality on $(1, 4/3)$ governed by the exact identity
+  \begin{equation}\label{eq:dim2-gap}
+    \frac{\lambda}{4 - 3\lambda} - \Bigl(5 - \frac{4}{\lambda}\Bigr) = \frac{16(\lambda - 1)^2}{\lambda(4 - 3\lambda)} > 0.
   \end{equation}
 \end{enumerate}
 Consequently, the Der\k{e}gowska--Lewandowska conjecture holds for every $2$-dimensional subspace $V \subset \ell_\infty^N$ of arbitrary codimension $N - 2 \ge 1$, as well as for every non-polyhedral $2$-dimensional subspace $V \subset C(K)$.
 \end{theorem}
 
-Our second theorem treats hyperplanes in $\ell_\infty^N$ of arbitrary dimension $N - 1$ directly, without appealing to the Blatter--Cheney formula~\cite{BlatterCheney1974} as a black box. It delivers a bound strictly sharper than~\eqref{eq:DL-conj} on $(1, 4/3)$ and valid throughout $[1, 2)$.
+Our second theorem treats hyperplanes in $\ell_\infty^N$ of arbitrary dimension $N - 1$ directly, without appealing to the Blatter--Cheney formula~\cite{BlatterCheney1974} as a black box. It delivers a bound with slope $2$ at $\lambda = 1$, strictly sharper than~\eqref{eq:DL-conj} on $(1, 4/3)$ and valid throughout $[1, 2)$.
 
 \begin{theorem}[Universal Codimension-$1$ Bound]\label{thm:codim1}
 Let $N \ge 2$, let $f = (f_1, \dots, f_N) \in (\ell_\infty^N)^* = \ell_1^N$ satisfy $\|f\|_1 = 1$, and put $V = \ker(f) \subset \ell_\infty^N$ and $M := \|f\|_\infty = \max_{1 \le i \le N} |f_i|$. Then:
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
-  \item $\lambda(V) \ge 2 - 2M$, with equality whenever $|f_1| = \dots = |f_N| = 1/N$ ($N \ge 3$).
+  \item $\lambda(V) \ge 2 - 2M$, with equality whenever $|f_1| = \dots = |f_N| = 1/N$ ($N \ge 2$).
   \item $d(V, \ell_\infty^{N-1}) \le \max\bigl(1,\, (1 - M)/M\bigr)$.
   \item Whenever $\lambda(V) < 2$,
   \begin{equation}\label{eq:codim1-sharp}
@@ -183,7 +199,39 @@ embedded isometrically in $\ell_\infty^4$ via $J(x, y) := \bigl(x,\, y,\, (x+y)/
 \end{enumerate}
 \end{theorem}
 
-The remainder of the paper is organized as follows. Section~\ref{sec:prelim} records the self-contained Banach-space preliminaries needed throughout. Sections~\ref{sec:dim2}, \ref{sec:codim1}, \ref{sec:arb-codim}, and \ref{sec:octagons} present the complete proofs of Theorems~\ref{thm:dim2}, \ref{thm:codim1}, \ref{thm:arb-codim}, and \ref{thm:octagons}, respectively, including a quantitative sharpness analysis of~\eqref{eq:self-perim} in Section~\ref{sec:octagons}. Section~\ref{sec:lean} documents our standalone Lean~4.16.0 formalization of all 22 core algebraic and discrete-analytic theorems.
+Our fifth theorem generalizes the symmetric octagons $O(s)$ to arbitrary dimension $m \ge 3$ and arbitrary codimension $m(m-1)$ via the hyperoctahedral truncated cubes $Q_m(s) \subset \ell_\infty^{m^2}$. In sharp contrast with the smooth rational curve $s/(s^2 - 2s + 2)$ in dimension $2$, every dimension $m \ge 3$ exhibits an exact phase transition between a constant plateau and an exact-distance hyperbola.
+
+\begin{theorem}[Exact Phase Transition for Hyperoctahedral Truncated Cubes]\label{thm:hyperoct}
+For every integer $m \ge 2$ and every $s \in [1, 2]$, let $Q_m(s) = (\R^m, \|\cdot\|_{Q_m(s)})$ be the $m$-dimensional real Banach space with unit ball
+\[
+  B_{Q_m(s)} := \bigl\{x \in \R^m : |x_i| \le 1\ (1 \le i \le m),\; |x_i \pm x_j| \le s\ (1 \le i < j \le m)\bigr\},
+\]
+embedded isometrically in $\ell_\infty^{m^2}$ (of codimension $m(m-1)$) via
+\[
+  J(x) := \Bigl((x_i)_{1 \le i \le m},\; \Bigl(\frac{x_i + x_j}{s}\Bigr)_{1 \le i < j \le m},\; \Bigl(\frac{x_i - x_j}{s}\Bigr)_{1 \le i < j \le m}\Bigr).
+\]
+Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+  \item \emph{(Exact Absolute Projection Constant and Phase Transition.)} For $m = 2$, $Q_2(s) = O(s)$ satisfies $\lambda(Q_2(s)) = s/(s^2 - 2s + 2)$. For every $m \ge 3$ and every $s \in [1, 2]$, setting $s_m^* := (2m - 2)/(2m - 3) \in (1, 4/3]$,
+  \begin{equation}\label{eq:Qm-exact}
+    \lambda\bigl(Q_m(s)\bigr) = \min\Biggl(\frac{2}{s},\; 2 - \frac{1}{m - 1}\Biggr) =
+    \begin{cases}
+      2 - \dfrac{1}{m - 1}, & 1 \le s \le s_m^*, \\[10pt]
+      \dfrac{2}{s}, & s_m^* \le s \le 2.
+    \end{cases}
+  \end{equation}
+  \item \emph{(Exact Banach--Mazur Distance in Arbitrary Dimension and Codimension.)} For every $m \ge 3$ and every $s \in [s_m^*, 2]$, the Banach--Mazur distance attains the universal lower bound $\lambda(Q_m(s))$ identically:
+  \begin{equation}\label{eq:Qm-dist}
+    d\bigl(Q_m(s), \ell_\infty^m\bigr) = \lambda\bigl(Q_m(s)\bigr) = \frac{2}{s}.
+  \end{equation}
+  In particular, for every $m \ge 3$ and every $s \in (3/2, 2]$ (noting $s_m^* < 3/2$ for all $m \ge 3$), $Q_m(s) \subset \ell_\infty^{m^2}$ is a $B_m$-symmetric subspace of arbitrary dimension $m$ and arbitrary codimension $m(m-1)$ satisfying $\lambda(Q_m(s)) = 2/s < 4/3$ and
+  \[
+    d\bigl(Q_m(s), \ell_\infty^m\bigr) = \lambda\bigl(Q_m(s)\bigr) \le \frac{\lambda(Q_m(s))}{2 - \lambda(Q_m(s))} \le \frac{\lambda(Q_m(s))}{4 - 3\lambda(Q_m(s))}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+The remainder of the paper is organized as follows. Section~\ref{sec:prelim} records the self-contained Banach-space preliminaries needed throughout. Sections~\ref{sec:dim2}, \ref{sec:codim1}, \ref{sec:arb-codim}, \ref{sec:octagons}, and \ref{sec:hyperoct} present the complete proofs of Theorems~\ref{thm:dim2}, \ref{thm:codim1}, \ref{thm:arb-codim}, \ref{thm:octagons}, and \ref{thm:hyperoct}, respectively, including a quantitative sharpness analysis of~\eqref{eq:self-perim}--\eqref{eq:self-perim-lin} in Section~\ref{sec:octagons}. Section~\ref{sec:lean} documents our standalone Lean~4.16.0 formalization of all $28$ core algebraic and discrete-analytic theorems.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -294,7 +342,7 @@ Direct substitution verifies $\phi_1(1, 0) = \phi_1(a, b) = 1$ and $\phi_2(a, b)
 Since $s_1 - 1 > 0$, we have $\phi_1(u, v) \ge \phi_2(u, v)$ precisely on the cone $\{bu \ge av\}$ spanned by $e_1$ and $p$ (where $\phi_1 = 1$ defines the boundary segment $[e_1, p]$), and $\phi_2(u, v) \ge \phi_1(u, v)$ precisely on the cone $\{bu \le av\}$ spanned by $p$ and $e_2$ (where $\phi_2 = 1$ defines the boundary segment $[p, e_2]$). By positive homogeneity of both sides, \eqref{eq:K1-norm} holds on all of $[0, \infty)^2$.
 \end{proof}
 
-Let $\gamma_1 := \partial B_X \cap Q_1$ and $\gamma_2 := \partial B_X \cap Q_2$ be the first- and second-quadrant arcs of $\partial B_X$, so that by central symmetry
+Let $\gamma_1 := \partial B_X \cap Q_1$ and $\gamma_2 := \partial B_X \cap Q_2$ be the first- and second-quadrant arcs of $\partial B_X$. Because the four arcs $\gamma_1, \gamma_2, -\gamma_1, -\gamma_2$ partition $\partial B_X$ at $\pm e_1, \pm e_2 \in \partial B_X$ and inserting these four points into any finite partition of $\partial B_X$ can only increase the polygonal $\|\cdot\|_X$-length by the triangle inequality, central symmetry gives
 \begin{equation}\label{eq:L-split}
   L(X) = 2\bigl(\len_X(\gamma_1) + \len_X(\gamma_2)\bigr).
 \end{equation}
@@ -308,23 +356,19 @@ The arc lengths of $\gamma_2$ and $\gamma_1$ satisfy
 \end{proposition}
 
 \begin{proof}
-We first prove the bound for $\gamma_2$. Consider any ordered finite partition $z_0, z_1, \dots, z_m$ along the boundary arc $\gamma_2$ from $z_0 = (0, 1)$ to $z_m = (-1, 0)$. Write $z_k = (-\xi_k, \eta_k)$ for $k = 0, \dots, m$. Because $B_{\ell_1^2} \subseteq B_X \subseteq [-1, 1]^2$ and $B_X$ is convex, the coordinates are monotone along $\gamma_2$:
+We first prove the bound for $\gamma_2$. Consider any ordered finite partition $z_0, z_1, \dots, z_m$ along the boundary arc $\gamma_2$ from $z_0 = (0, 1)$ to $z_m = (-1, 0)$, removing any repeated consecutive points so that $z_k \neq z_{k-1}$ for all $k$. Write $z_k = (-\xi_k, \eta_k)$ for $k = 0, \dots, m$. Because $B_{\ell_1^2} \subseteq B_X \subseteq [-1, 1]^2$ and $B_X$ is convex, the coordinates are monotone along $\gamma_2$:
 \[
   0 = \xi_0 \le \xi_1 \le \dots \le \xi_m = 1, \qquad
   1 = \eta_0 \ge \eta_1 \ge \dots \ge \eta_m = 0.
 \]
-Set $\Delta \xi_k := \xi_k - \xi_{k-1} \ge 0$ and $\Delta \eta_k := \eta_{k-1} - \eta_k \ge 0$ for $k = 1, \dots, m$, so that $z_k - z_{k-1} = -(\Delta \xi_k, \Delta \eta_k)$ and hence $\|z_k - z_{k-1}\|_X = \|(\Delta \xi_k, \Delta \eta_k)\|_X$ by central symmetry.
+Set $\Delta \xi_k := \xi_k - \xi_{k-1} \ge 0$ and $\Delta \eta_k := \eta_{k-1} - \eta_k \ge 0$ for $k = 1, \dots, m$, so that $(\Delta \xi_k, \Delta \eta_k) \neq (0, 0)$, $z_k - z_{k-1} = -(\Delta \xi_k, \Delta \eta_k)$, and hence $\|z_k - z_{k-1}\|_X = \|(\Delta \xi_k, \Delta \eta_k)\|_X$ by central symmetry.
 
 \emph{Case 1: $s_1 = 1$.} Since $B_{\ell_1^2} \subseteq B_X$, we have $\|w\|_X \le \|w\|_1$ for all $w \in \R^2$. Thus
 \[
   \sum_{k=1}^m \|z_k - z_{k-1}\|_X \le \sum_{k=1}^m (\Delta \xi_k + \Delta \eta_k) = (\xi_m - \xi_0) + (\eta_0 - \eta_m) = 2 = 2 - (s_1 - 1)(2 - s_2).
 \]
 
-\emph{Case 2: $s_1 > 1$.} Then $a, b \in (0, 1]$, and Lemma~\ref{lem:hex-norm} applies. Under the reflection $(-u, v) \mapsto (u, v)$, the arc $\gamma_2$ is the upper-right boundary of the convex region $\{(\xi, \eta) \in [0, 1]^2 : (-\xi, \eta) \in B_X\}$. By convexity of this region (which contains the origin), the chord slopes satisfy
-\[
-  \Delta \eta_1 \Delta \xi_2 \le \Delta \eta_2 \Delta \xi_1, \quad \dots, \quad \Delta \eta_{m-1} \Delta \xi_m \le \Delta \eta_m \Delta \xi_{m-1},
-\]
-meaning that the extended slopes $\Delta \eta_k / \Delta \xi_k \in [0, \infty]$ are non-decreasing in $k$ (including possible initial horizontal chords with $\Delta \eta_k = 0$ and terminal vertical chords with $\Delta \xi_k = 0$). Consequently, there exists a splitting index $r \in \{0, 1, \dots, m\}$ such that
+\emph{Case 2: $s_1 > 1$.} Then $a, b \in (0, 1]$, and Lemma~\ref{lem:hex-norm} applies. Under the reflection $(-u, v) \mapsto (u, v)$, the points $P_k := (\xi_k, \eta_k)$ lie on the upper-right boundary of the convex region $C := \{(\xi, \eta) \in [0, 1]^2 : (-\xi, \eta) \in B_X\}$, which contains the origin. If $P_k$ lay strictly below-left of the chord $[P_{k-1}, P_{k+1}]$, the ray from $0$ through $P_k$ would meet $[P_{k-1}, P_{k+1}] \subseteq C$ at $t P_k$ with $t > 1$, contradicting $\|(-\xi_k, \eta_k)\|_X = 1$. Hence $(P_k - P_{k-1}) \times (P_{k+1} - P_k) = \Delta\eta_k \Delta\xi_{k+1} - \Delta\xi_k \Delta\eta_{k+1} \le 0$ for $1 \le k \le m - 1$, meaning that the extended slopes $\Delta \eta_k / \Delta \xi_k \in [0, \infty]$ are non-decreasing in $k$ (since $(\Delta\xi_k, \Delta\eta_k) \neq (0, 0)$, any horizontal chords with $\Delta\eta_k = 0$ occur only at the start and any vertical chords with $\Delta\xi_k = 0$ occur only at the end). Consequently, there exists a splitting index $r \in \{0, 1, \dots, m\}$ such that
 \begin{align*}
   a\,\Delta \eta_k \le b\,\Delta \xi_k &\qquad \text{for all } 1 \le k \le r, \\
   a\,\Delta \eta_k \ge b\,\Delta \xi_k &\qquad \text{for all } r + 1 \le k \le m.
@@ -354,7 +398,35 @@ Because the right-hand side is independent of the partition, taking the supremum
 Finally, let $R(u, v) := (-u, v)$ be reflection across the vertical axis and define $\|w\|_{X'} := \|Rw\|_X$. Then $R$ is an isometry from $X$ to $X'$, preserves~\eqref{eq:sandwich}, swaps $Q_1$ with $Q_2$ and $s_1$ with $s_2$, and maps $\gamma_1$ isometrically onto $\gamma'_2 = \partial B_{X'} \cap Q_2$. Applying the first inequality to $X'$ gives $\len_X(\gamma_1) = \len_{X'}(\gamma'_2) \le 2 - (s_2 - 1)(2 - s_1)$.
 \end{proof}
 
-\subsection{The Cubic Positivity Certificate and Proof of Theorem~\ref{thm:dim2}(a)}
+\subsection{Circumscribed-Rectangle Refinement and Proof of Theorem~\ref{thm:dim2}(a)}
+
+To establish uniqueness of equality in the sharper linear bound~\eqref{eq:self-perim-lin}, we first record an elementary refinement of~\eqref{eq:d-le-max} obtained from the axis-rotated circumscribing rectangle $R := \{(u, v) \in \R^2 : |u + v| \le s_1,\; |u - v| \le s_2\}$.
+
+\begin{lemma}[Circumscribed-Rectangle Distance Refinement]\label{lem:rect-dist}
+With $x := s_1 - 1 \ge y := s_2 - 1 \ge 0$ in the normalized coordinates, one has
+\begin{equation}\label{eq:rect-dist}
+  d(X, \ell_1^2) \le 1 + x - \frac{x(x - y)}{2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $x = 0$, then $y = 0$ and~\eqref{eq:rect-dist} reduces to~\eqref{eq:d-le-max}. Assume $x > 0$, so $s_1 > 1$ and $a, b \in (0, 1]$. For every $(u, v) \in B_X$, by central symmetry we may assume $v \ge 0$: if $u \ge 0$, then $|u + v| = u + v \le s_1$ and $|u - v| \le \max(u, v) \le 1 \le s_2$; if $u \le 0$, then $|u - v| = -u + v \le s_2$ and $|u + v| \le \max(-u, v) \le 1 \le s_1$. Hence $B_X \subseteq R$.
+
+The extreme points of the parallelogram $R$ are $\pm c_1, \pm c_2$, where
+\[
+  c_1 = \Bigl(1 + \frac{x + y}{2},\; \frac{x - y}{2}\Bigr) \in [0, \infty)^2, \qquad
+  c_2 = \Bigl(\frac{x - y}{2},\; 1 + \frac{x + y}{2}\Bigr) \in [0, \infty)^2.
+\]
+Since $a + b = 1 + x$ and $0 < a, b \le 1$, we have $(1 - a)/b = 1 - x/b \le 1 - x$ and $(1 - b)/a = 1 - x/a \le 1 - x$. Therefore Lemma~\ref{lem:hex-norm} yields, for all $(u, v) \in [0, \infty)^2$,
+\[
+  \|(u, v)\|_X \le \|(u, v)\|_{K_1} \le \max\bigl(u + (1 - x)v,\; v + (1 - x)u\bigr) = \max(u, v) + (1 - x)\min(u, v).
+\]
+Applying this to $c_1$ and $c_2$ gives
+\[
+  \|c_1\|_X, \|c_2\|_X \le 1 + \frac{x + y}{2} + (1 - x)\frac{x - y}{2} = 1 + x - \frac{x(x - y)}{2}.
+\]
+By convexity, $B_X \subseteq R \subseteq \bigl(1 + x - \frac{x(x - y)}{2}\bigr) B_X$. Because $R$ is an affine image of $B_{\ell_1^2}$, this proves~\eqref{eq:rect-dist}.
+\end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:dim2}\textup{(a)}]
 Set $x := s_1 - 1 \in [0, 1]$ and $y := s_2 - 1 \in [0, 1]$. By Lemma~\ref{lem:s1s2}, $x + y = s_1 + s_2 - 2 \le 1$. Replacing $X$ by its reflection $X'$ if necessary, we may assume without loss of generality that $x \ge y$, so that~\eqref{eq:d-le-max} reads $1 \le d \le 1 + x$. Combining~\eqref{eq:L-split} with Proposition~\ref{prop:quad-len} gives
@@ -363,7 +435,8 @@ Set $x := s_1 - 1 \in [0, 1]$ and $y := s_2 - 1 \in [0, 1]$. By Lemma~\ref{lem:s
   &\le 2\Bigl(2 - x(1 - y) + 2 - y(1 - x)\Bigr) \nonumber \\
   &= 8 - 2(x + y - 2xy) = 6 + 2(1 - x - y + 2xy). \label{eq:L-xy}
 \end{align}
-We claim that for all $0 \le y \le x \le 1$ with $x + y \le 1$,
+
+\emph{Proof of the self-contained bound~\eqref{eq:self-perim}.} We claim that for all $0 \le y \le x \le 1$ with $x + y \le 1$,
 \begin{equation}\label{eq:xy-key}
   1 - x - y + 2xy \le \frac{1}{1 + x},
 \end{equation}
@@ -384,11 +457,26 @@ with strict inequality whenever $x > 0$. We verify~\eqref{eq:xy-key} in two case
   \end{equation}
   where strict positivity holds because $(1 - x)^2 \ge 0$ and $x^2(2x - 1) > 0$ for $x > 1/2$. Hence $1 - x - y + 2xy \le 2x(1 - x) < 1/(1 + x)$ strictly.
 \end{itemize}
-Substituting~\eqref{eq:xy-key} into~\eqref{eq:L-xy} and using $d \le 1 + x$ yields
+Substituting~\eqref{eq:xy-key} into~\eqref{eq:L-xy} and using $d \le 1 + x$ yields $L(X) \le 6 + 2/(1 + x) \le 6 + 2/d$.
+
+\emph{Proof of the strictly stronger linear bound~\eqref{eq:self-perim-lin}.} By Asplund's theorem~\cite{Asplund1960}, $d = d(X, \ell_1^2) \le 3/2$, so $10 - 2d \ge 7$. We again split into two cases from~\eqref{eq:L-xy}:
+\begin{itemize}[leftmargin=*]
+  \item \emph{Case 1: $0 \le x \le 1/2$.} Then $1 - 2x \ge 0$, $y \ge 0$, and $d \le 1 + x$, so
+  \[
+    L(X) \le 8 - 2x - 2y(1 - 2x) \le 8 - 2x = 10 - 2(1 + x) \le 10 - 2d.
+  \]
+  \item \emph{Case 2: $1/2 < x \le 1$.} Then $2x - 1 > 0$ and $y \le 1 - x$, so
+  \begin{equation}\label{eq:L-lt-7}
+    L(X) \le 8 - 2x + 2(1 - x)(2x - 1) = 6 + 4x(1 - x) = 7 - (2x - 1)^2 < 7 \le 10 - 2d.
+  \end{equation}
+\end{itemize}
+Moreover, the algebraic identity $(6 + 2/d) - (10 - 2d) = 2(d - 1)^2/d \ge 0$ shows that~\eqref{eq:self-perim-lin} is strictly tighter than~\eqref{eq:self-perim} whenever $d > 1$.
+
+\emph{Equality characterization.} If $V \cong \ell_\infty^2$, then $X \cong \ell_1^2$, so $d = 1$ and $L(\ell_1^2) = 4\|(1, -1)\|_1 = 8 = 10 - 2(1) = 6 + 2/1$. Conversely, if equality holds in~\eqref{eq:self-perim}, then equality holds in~\eqref{eq:xy-key}, forcing $x = 0$, hence $y = 0$, $s_1 = s_2 = 1$, and $B_X = B_{\ell_1^2}$. Now suppose equality holds in~\eqref{eq:self-perim-lin}: $L(X) = 10 - 2d$. By~\eqref{eq:L-lt-7} we cannot have $x > 1/2$. If $0 < x < 1/2$: when $y > 0$, $L(X) \le 8 - 2x - 2y(1 - 2x) < 8 - 2x \le 10 - 2d$; when $y = 0$, Lemma~\ref{lem:rect-dist} gives $d \le 1 + x - x^2/2 < 1 + x$, so $L(X) \le 8 - 2x < 10 - 2d$. If $x = 1/2$ and $y < 1/2$, Lemma~\ref{lem:rect-dist} gives $d \le 3/2 - (1/2 - y)/4 < 3/2$, so $L(X) \le 7 < 10 - 2d$. Finally, if $x = y = 1/2$ (so $s_1 = s_2 = 3/2$), the proof of Lemma~\ref{lem:s1s2} forces $(1 - a)(1 - e) = (1 - b)(1 - c) = 0$; swapping the two coordinate axes if necessary, we have $a = c = 1$ and $b = e = 1/2$, i.e., $p = (1, 1/2)$ and $q = (-1, 1/2)$. For every $(-x_0, y_0) \in B_X \cap Q_2$, maximality of $\Area(P) = 2$ applied to $\conv\{\pm p, \pm(-x_0, y_0)\} \subseteq B_X$ gives $y_0 + \frac{1}{2}x_0 \le 1$, so in the proof of Proposition~\ref{prop:quad-len}
 \[
-  L(X) \le 6 + \frac{2}{1 + x} \le 6 + \frac{2}{d}.
+  \frac{1 - x_0}{a} + \frac{1 - y_0}{b} = (1 - x_0) + 2(1 - y_0) = 3 - 2\Bigl(y_0 + \frac{1}{2}x_0\Bigr) \ge 1,
 \]
-For the equality characterization: if $V \cong \ell_\infty^2$, then $X \cong \ell_1^2$, so $d = 1$ and $L(\ell_1^2) = 4\|(1, -1)\|_1 = 8 = 6 + 2/1$. Conversely, if $L(X) = 6 + 2/d$, then equality must hold in~\eqref{eq:xy-key}, which forces $x = 0$ by the strict inequalities proved in both cases above. Since $0 \le y \le x = 0$, we get $s_1 = s_2 = 1$, hence $B_{\ell_1^2} \subseteq B_X \subseteq \max(s_1, s_2) B_{\ell_1^2} = B_{\ell_1^2}$, so $X \cong \ell_1^2$ and $V \cong \ell_\infty^2$.
+whence $\len_X(\gamma_2) \le 2 - \frac{1}{2} = \frac{3}{2}$, and symmetrically (using $q = (-1, 1/2)$) $\len_X(\gamma_1) \le \frac{3}{2}$, giving $L(X) \le 6 < 7 \le 10 - 2d$. Thus every case with $x > 0$ gives strict inequality, forcing $x = y = 0$ and $V \cong \ell_\infty^2$.
 \end{proof}
 
 \subsection{Elementary Trace-Duality Proof of Theorem~\ref{thm:dim2}(b)--(c)}
@@ -404,7 +492,7 @@ We first verify that $B_{V^*}$ equals the zonotope $Z := \sum_{j=1}^r [-u_j, u_j
 \[
   -\sum_{j=1}^k u_j + \sum_{j=k+1}^r u_j = -\frac{1}{2}(v_k - v_0) + \frac{1}{2}(v_r - v_k) = -v_k = v_{k+r}
 \]
-(using $v_r = -v_0$), and negating gives $v_k$; thus every vertex of $B_{V^*}$ lies in $Z$, so $B_{V^*} \subseteq Z$. Conversely, for any $v \in V$, the maximum of $z(v)$ over $z \in Z$ is $\sum_{j=1}^r |u_j(v)|$, attained at $t_j = \sgn(u_j(v))$. Because the edge directions $u_1, \dots, u_r$ are ordered counterclockwise across a semicircle of angle $\pi$, the linear functional $w \mapsto w(v)$ changes sign at most once along $(u_1, \dots, u_r)$; hence $\sum_{j=1}^r |u_j(v)|$ is attained at one of the vertices $\pm v_k \in B_{V^*}$. Thus $\max_{z \in Z} z(v) = \max_{z \in B_{V^*}} z(v)$ for all $v \in V$, proving $Z = B_{V^*}$ and
+(using $v_r = -v_0$), and negating gives $v_k$; thus every vertex of $B_{V^*}$ lies in $Z$, so $B_{V^*} \subseteq Z$. Conversely, for any $v \in V$, the maximum of $z(v)$ over $z \in Z$ is $\sum_{j=1}^r |u_j(v)|$, attained at $t_j = \sgn(u_j(v))$ (with $t_j \in \{\pm 1\}$ chosen freely whenever $u_j(v) = 0$). Because the edge directions $u_1, \dots, u_r$ turn strictly counterclockwise across a semicircle of angle less than $\pi$, the linear functional $w \mapsto w(v)$ changes sign at most once along $(u_1, \dots, u_r)$; choosing the signs at any zeros consistently yields a sign pattern $(-, \dots, -, +, \dots, +)$ or its negation, so $\sum_{j=1}^r |u_j(v)|$ is attained at one of the vertices $\pm v_k \in B_{V^*}$. Thus $\max_{z \in Z} z(v) = \max_{z \in B_{V^*}} z(v)$ for all $v \in V$, proving $Z = B_{V^*}$ and
 \[
   \|v\|_V = \max_{z \in B_{V^*}} z(v) = \sum_{j=1}^r |u_j(v)| \qquad \text{for all } v \in V.
 \]
@@ -414,16 +502,16 @@ Moreover, by central symmetry of the $2r$ edges of $\partial B_{V^*}$,
 \]
 so $\sum_{j=1}^r w_j = \frac{1}{4} L(V^*)$ where $w_j := \|u_j\|_{V^*} > 0$.
 
-Now define the linear map $A^* : V \to \ell_1^r$ by $(A^* v)_j := u_j(v)$, which is a linear isometry by the norm identity above. Factor $A^* = D_w \circ B$, where $B : V \to \R^r$ is given by $(Bv)_j := f_j(v)$ with unit functionals $f_j := u_j / w_j \in S_{V^*}$, and $D_w : \R^r \to \ell_1^r$ is diagonal scaling $(D_w t)_j := w_j t_j$. By Lemma~\ref{lem:prelim}(a) and compactness of bounded operators $\ell_1^r \to V$, there exists a linear operator $\tilde{P} : \ell_1^r \to V$ such that $\tilde{P} A^* = \Id_V$ and $\|\tilde{P}\|_{\ell_1^r \to V} = \lambda(A^*(V), \ell_1^r) \le \lambda(V)$. Since $\dim V = 2$, cyclicity of the trace yields
+Now define the linear map $A^* : V \to \ell_1^r$ by $(A^* v)_j := u_j(v)$, which is a linear isometry by the norm identity above. Factor $A^* = D_w \circ B$, where $B : V \to \R^r$ is given by $(Bv)_j := f_j(v)$ with unit functionals $f_j := u_j / w_j \in S_{V^*}$, and $D_w : \R^r \to \ell_1^r$ is diagonal scaling $(D_w t)_j := w_j t_j$. For any linear projection $P : \ell_1^r \to A^*(V)$, the operator $\tilde{P} := (A^*)^{-1} \circ P : \ell_1^r \to V$ satisfies $\tilde{P} A^* = \Id_V$ and $\|\tilde{P}\|_{\ell_1^r \to V} = \|P\|$. Since $\dim V = 2$, cyclicity of the trace yields
 \begin{align*}
   2 = \tr(\Id_V) = \tr(\tilde{P} D_w B) = \tr(B \tilde{P} D_w)
   &= \sum_{j=1}^r w_j\, f_j(\tilde{P} e_j) \\
   &\le \sum_{j=1}^r w_j\, \|f_j\|_{V^*}\, \|\tilde{P}\|_{\ell_1^r \to V}\, \|e_j\|_{\ell_1^r} \\
-  &\le \lambda(V) \sum_{j=1}^r w_j = \frac{1}{4}\,\lambda(V)\, L(V^*),
+  &= \|P\| \sum_{j=1}^r w_j = \frac{1}{4}\,\|P\|\, L(V^*),
 \end{align*}
-where $\{e_1, \dots, e_r\}$ is the standard basis of $\ell_1^r$ ($\|e_j\|_{\ell_1^r} = 1$). Rearranging gives $\lambda(V) \ge 8/L(V^*)$.
+where $\{e_1, \dots, e_r\}$ is the standard basis of $\ell_1^r$ ($\|e_j\|_{\ell_1^r} = 1$). Taking the infimum over all projections $P : \ell_1^r \to A^*(V)$ and using Lemma~\ref{lem:prelim}(a) gives $2 \le \frac{1}{4}\lambda(A^*(V), \ell_1^r) L(V^*) \le \frac{1}{4}\lambda(V) L(V^*)$, i.e., $\lambda(V) \ge 8/L(V^*)$.
 
-\emph{Step 2: General (possibly non-polyhedral) $2$-dimensional spaces.} Let $V$ be any $2$-dimensional real Banach space and $X = V^*$. Fix any $\varepsilon > 0$ and choose a centrally symmetric convex $2r$-gon $K_\varepsilon \subseteq B_X$ with vertices on $\partial B_X$ such that $(1 + \varepsilon)^{-1} B_X \subseteq K_\varepsilon \subseteq B_X$. Let $X_\varepsilon := (\R^2, \|\cdot\|_{K_\varepsilon})$ and $V_\varepsilon := X_\varepsilon^*$. Then $\|w\|_X \le \|w\|_{X_\varepsilon} \le (1 + \varepsilon)\|w\|_X$ for all $w \in \R^2$, so $d(V_\varepsilon, V) = d(X_\varepsilon, X) \le 1 + \varepsilon$, whence $\lambda(V_\varepsilon) \le (1 + \varepsilon)\lambda(V)$ by Lemma~\ref{lem:prelim}(c). Furthermore, because the vertices of $K_\varepsilon$ form a finite partition of $\partial B_X$, the definition of arc length gives $\perim_X(\partial K_\varepsilon) \le \perim_X(\partial B_X) = L(X)$, and therefore
+\emph{Step 2: General (possibly non-polyhedral) $2$-dimensional spaces.} Let $V$ be any $2$-dimensional real Banach space and $X = V^*$. Fix any $\varepsilon > 0$ and set $\delta := \varepsilon/(1 + \varepsilon) \in (0, 1)$. By compactness of $S_X = \partial B_X$, choose a finite $\delta$-net $S \subset S_X$ (with respect to $\|\cdot\|_X$) and set $K_\varepsilon := \conv(S \cup (-S)) \subseteq B_X$. For every unit functional $f \in S_{X^*}$, picking $z_0 \in S_X$ with $f(z_0) = 1$ and $s \in S$ with $\|z_0 - s\|_X \le \delta$ gives $\max_{z \in K_\varepsilon} f(z) \ge f(s) \ge 1 - \delta = (1 + \varepsilon)^{-1}$; hence $(1 + \varepsilon)^{-1} B_X \subseteq K_\varepsilon \subseteq B_X$ by Hahn--Banach separation. Since the extreme points of $K_\varepsilon$ lie in $S \cup (-S) \subset \partial B_X$, $K_\varepsilon$ is a centrally symmetric convex $2r$-gon ($r \ge 2$) inscribed in $\partial B_X$. Let $X_\varepsilon := (\R^2, \|\cdot\|_{K_\varepsilon})$ and $V_\varepsilon := X_\varepsilon^*$. Then $\|w\|_X \le \|w\|_{X_\varepsilon} \le (1 + \varepsilon)\|w\|_X$ for all $w \in \R^2$, so $d(V_\varepsilon, V) = d(X_\varepsilon, X) \le 1 + \varepsilon$, whence $\lambda(V_\varepsilon) \le (1 + \varepsilon)\lambda(V)$ by Lemma~\ref{lem:prelim}(c). Furthermore, because the vertices of $K_\varepsilon$ form a finite partition of $\partial B_X$, the definition of arc length gives $\perim_X(\partial K_\varepsilon) \le \perim_X(\partial B_X) = L(X)$, and therefore
 \[
   L(X_\varepsilon) = \perim_{X_\varepsilon}(\partial K_\varepsilon) \le (1 + \varepsilon)\perim_X(\partial K_\varepsilon) \le (1 + \varepsilon) L(X).
 \]
@@ -433,11 +521,17 @@ Applying Step~1 to the polyhedral space $V_\varepsilon$ yields
 \]
 so $\lambda(V) \ge 8 / \bigl((1 + \varepsilon)^2 L(X)\bigr)$. Letting $\varepsilon \to 0^+$ establishes~\eqref{eq:trace-lower} in full generality.
 
-\emph{Step 3: Proof of \textup{(c)}.} Combining~\eqref{eq:self-perim} and~\eqref{eq:trace-lower} gives
+\emph{Step 3: Proof of \textup{(c)}.} Combining~\eqref{eq:self-perim-lin} and~\eqref{eq:trace-lower} gives
 \[
-  \lambda(V) \ge \frac{8}{L(V^*)} \ge \frac{8}{6 + 2/d} = \frac{4d}{3d + 1},
+  \lambda(V) \ge \frac{8}{L(V^*)} \ge \frac{8}{10 - 2d} = \frac{4}{5 - d} \ge \frac{8}{6 + 2/d} = \frac{4d}{3d + 1},
 \]
-which is~\eqref{eq:lam-vs-d}. Clearing denominators yields $4d \le 3\lambda(V)d + \lambda(V)$, i.e., $d(4 - 3\lambda(V)) \le \lambda(V)$. Whenever $\lambda(V) < 4/3$, we have $4 - 3\lambda(V) > 0$, so dividing gives $d(V, \ell_\infty^2) \le \lambda(V)/(4 - 3\lambda(V))$.
+which is~\eqref{eq:lam-vs-d}. Since $5 - d > 0$ and $\lambda(V) \ge 1 > 0$, rearranging $\lambda(V) \ge 4/(5 - d)$ yields $d \le 5 - 4/\lambda(V)$ unconditionally, proving~\eqref{eq:dim2-stronger}. Moreover, whenever $\lambda(V) < 4/3$, $4 - 3\lambda(V) > 0$, and the exact algebraic identity
+\[
+  \frac{\lambda}{4 - 3\lambda} - \Bigl(5 - \frac{4}{\lambda}\Bigr)
+  = \frac{\lambda^2 - (5\lambda - 4)(4 - 3\lambda)}{\lambda(4 - 3\lambda)}
+  = \frac{16(\lambda - 1)^2}{\lambda(4 - 3\lambda)} \ge 0
+\]
+establishes~\eqref{eq:dim2-DL} and~\eqref{eq:dim2-gap} (while $\lambda(V) \ge 4d/(3d + 1)$ alone already proves $d \le \lambda(V)/(4 - 3\lambda(V))$ completely independently of Asplund's theorem).
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:codim1}: Strictly Sharper Codimension-One Bound}\label{sec:codim1}
@@ -467,7 +561,7 @@ In both cases, since $1 - 2M > 0$, we obtain $|y_i| \le (\|P\| - 1)/(1 - 2M)$ fo
 \]
 Hence $\|P\| - 1 \ge 1 - 2M$, i.e., $\|P\| \ge 2 - 2M$. Taking the infimum over all projections $P : \ell_\infty^N \to V$ gives $\lambda(V) \ge 2 - 2M$.
 
-When $|f_1| = \dots = |f_N| = 1/N$ ($N \ge 3$), setting $y_i := \sgn(f_i)$ gives $f(y) = \sum_{i=1}^N |f_i| = 1$ and $P = I - y f^\top$ with every row $\ell_1$-norm equal to $|1 - 1/N| + (N - 1)/N = 2 - 2/N = 2 - 2M$. Thus $\lambda(V) = 2 - 2/N = 2 - 2M$ is exact.
+When $|f_1| = \dots = |f_N| = 1/N$ ($N \ge 2$), setting $y_i := \sgn(f_i)$ gives $f(y) = \sum_{i=1}^N |f_i| = 1$ and $P = I - y f^\top$ with every row $\ell_1$-norm equal to $|1 - 1/N| + (N - 1)/N = 2 - 2/N = 2 - 2M$. Thus $\lambda(V) = 2 - 2/N = 2 - 2M$ is exact.
 
 \emph{Proof of \textup{(b)}.} Choose an index $i_0 \in \{1, \dots, N\}$ with $|f_{i_0}| = M > 0$, and define the coordinate-deletion map $T : V \to \ell_\infty^{N-1}$ by omitting coordinate $i_0$. Since $f_{i_0} \neq 0$, $T$ is a linear isomorphism onto $\ell_\infty^{N-1}$ with $\|T\| \le 1$. For every $x \in V = \ker(f)$,
 \[
@@ -498,11 +592,11 @@ Even at the critical threshold $\lambda = 4/3$---attained by the regular hexagon
   \|(v_1, \dots, v_m)\|_V = \max_{1 \le r \le m} \|v_r\|_{V_r}.
 \]
 
-For the upper bound on $\lambda(V)$, embed each $V_r$ isometrically into the $1$-injective space $E_r := \ell_\infty(S_{V_r^*})$. By Lemma~\ref{lem:prelim}(a) and finite-dimensional compactness, pick projections $P_r : E_r \to V_r$ with $\|P_r\| = \lambda(V_r)$. Then $E := \bigoplus_{r=1}^m{}_\infty E_r$ is isometric to $\ell_\infty\bigl(\bigsqcup_{r=1}^m S_{V_r^*}\bigr)$ and hence $1$-injective, $V$ embeds isometrically into $E$, and $P := \bigoplus_{r=1}^m P_r : E \to V$ is a projection of norm $\max_r \|P_r\| = \max_r \lambda(V_r)$. Thus $\lambda(V) \le \max_r \lambda(V_r)$.
+For the upper bound on $\lambda(V)$, embed each $V_r$ isometrically into the $1$-injective space $E_r := \ell_\infty(S_{V_r^*})$. Given any $\varepsilon > 0$, Lemma~\ref{lem:prelim}(a) provides projections $P_r : E_r \to V_r$ with $\|P_r\| \le \lambda(V_r) + \varepsilon$. Then $E := \bigoplus_{r=1}^m{}_\infty E_r$ is isometric to $\ell_\infty\bigl(\bigsqcup_{r=1}^m S_{V_r^*}\bigr)$ and hence $1$-injective, $V$ embeds isometrically into $E$, and $P := \bigoplus_{r=1}^m P_r : E \to V$ is a projection of norm $\max_r \|P_r\| \le \max_r \lambda(V_r) + \varepsilon$. Letting $\varepsilon \to 0^+$ gives $\lambda(V) \le \max_r \lambda(V_r)$.
 
 For the lower bound, fix $s \in \{1, \dots, m\}$ and let $V_s \hookrightarrow W_s$ be any isometric embedding. Set $W := W_s \oplus_\infty \bigl(\bigoplus_{r \neq s}{}_\infty V_r\bigr)$, so $V \hookrightarrow W$ isometrically. Let $\iota_s : W_s \hookrightarrow W$ and $\pi_s : V \to V_s$ be the canonical norm-$1$ inclusion and projection. For any projection $P : W \to V$, the composition $\pi_s \circ P \circ \iota_s : W_s \to V_s$ is a projection onto $V_s$ of norm at most $\|P\|$. Taking the infimum over $P$ and the supremum over $W_s$ gives $\lambda(V_s) \le \lambda(V)$, hence $\lambda(V) = \max_{1 \le r \le m} \lambda(V_r)$.
 
-For the distance bound, choose linear isomorphisms $T_r : V_r \to \ell_\infty^{\dim V_r}$ normalized so that $\|T_r\| = 1$ and $\|T_r^{-1}\| = d(V_r, \ell_\infty^{\dim V_r})$. Then $T := \bigoplus_{r=1}^m T_r : V \to \bigoplus_{r=1}^m{}_\infty \ell_\infty^{\dim V_r} = \ell_\infty^{\dim V}$ satisfies $\|T\| = \max_r \|T_r\| = 1$ and $\|T^{-1}\| = \max_r \|T_r^{-1}\| = \max_r d(V_r, \ell_\infty^{\dim V_r})$, yielding~\eqref{eq:direct-sum}.
+For the distance bound, given $\varepsilon > 0$, choose linear isomorphisms $T_r : V_r \to \ell_\infty^{\dim V_r}$ normalized so that $\|T_r\| = 1$ and $\|T_r^{-1}\| \le d(V_r, \ell_\infty^{\dim V_r}) + \varepsilon$. Then $T := \bigoplus_{r=1}^m T_r : V \to \bigoplus_{r=1}^m{}_\infty \ell_\infty^{\dim V_r} = \ell_\infty^{\dim V}$ satisfies $\|T\| = 1$ and $\|T^{-1}\| = \max_r \|T_r^{-1}\| \le \max_r d(V_r, \ell_\infty^{\dim V_r}) + \varepsilon$; letting $\varepsilon \to 0^+$ yields~\eqref{eq:direct-sum}.
 
 Finally, $\phi(\lambda) := \lambda/(4 - 3\lambda)$ is strictly increasing on $[1, 4/3)$. If $\lambda(V) < 4/3$ and each $V_r$ satisfies~\eqref{eq:DL-conj} (in particular if $\dim V_r = 2$ by Theorem~\ref{thm:dim2}, or $\codim_{\ell_\infty^{N_r}}(V_r) \le 2$ by Theorem~\ref{thm:codim1} and~\cite{DeregowskaLewandowska2026}), then $\lambda(V_r) \le \lambda(V) < 4/3$ for all $r$, and
 \[
@@ -526,9 +620,9 @@ Hence
 \]
 Since $\sum_{i \in I} |f^{(r)}_i| = 1 - \sum_{s=1}^k |f^{(r)}_{j_s}| \le 1 - |f^{(r)}_{j_r}|$, this proves~\eqref{eq:dd-dist}.
 
-Now suppose $\{1, \dots, N\} = S_0 \sqcup S_1 \sqcup \dots \sqcup S_k$ with $j_r \in S_r$, $g^{(r)} = f^{(r)}|_{S_r}$, $h^{(r)} = f^{(r)} - g^{(r)}$, and $\theta = \max_r \|h^{(r)}\|_1 / \delta_r < 1$. Because $j_s \in S_s$ is disjoint from $S_r$ for $s \neq r$, the pivot submatrix $G_J = \operatorname{diag}(f^{(1)}_{j_1}, \dots, f^{(k)}_{j_k})$ of the decoupled functionals $g^{(r)}$ is diagonal and invertible (as $|f^{(r)}_{j_r}| \ge \delta_r > 0$). Hence $T|_{V_0} : V_0 \to \ell_\infty^I$ is also a linear isomorphism, and $\Phi := (T|_V)^{-1} \circ (T|_{V_0}) : V_0 \to V$ is a linear isomorphism preserving all coordinates in $I$. For any $x \in V_0$, write $y := \Phi(x) \in V$; then $y_I = x_I$, $G_J x_J + G_I x_I = 0$, and $F_J y_J + F_I x_I = 0$. Writing $F = G + H$, we obtain
+Now suppose $\{1, \dots, N\} = S_0 \sqcup S_1 \sqcup \dots \sqcup S_k$ with $j_r \in S_r$, $g^{(r)} = f^{(r)}|_{S_r}$, $h^{(r)} = f^{(r)} - g^{(r)}$, and $\theta = \max_r \|h^{(r)}\|_1 / \delta_r < 1$. Because $j_s \in S_s$ is disjoint from $S_r$ for $s \neq r$, the pivot submatrix $G_J = \operatorname{diag}(f^{(1)}_{j_1}, \dots, f^{(k)}_{j_k})$ of the decoupled functionals $g^{(r)}$ is diagonal and invertible (as $|f^{(r)}_{j_r}| \ge \delta_r > 0$). Hence $T|_{V_0} : V_0 \to \ell_\infty^I$ is also a linear isomorphism, and $\Phi := (T|_V)^{-1} \circ (T|_{V_0}) : V_0 \to V$ is a linear isomorphism preserving all coordinates in $I$. For any $x \in V_0$, write $y := \Phi(x) \in V$; then $y_I = x_I$, $Gx = 0$, and $F_J y_J + F_I x_I = 0$. Writing $F = G + H$, we obtain
 \[
-  F_J (y_J - x_J) = -F_I x_I - (G_J + H_J) x_J = -(G_I + H_I) x_I - G_J x_J - H_J x_J = -H x,
+  F_J (y_J - x_J) = -F_I x_I - F_J x_J = -Fx = -(G + H)x = -Hx,
 \]
 that is, $(F_J(y_J - x_J))_r = -h^{(r)}(x)$ for every $r = 1, \dots, k$. Applying~\eqref{eq:levy} to $u = y_J - x_J$ gives
 \[
@@ -536,7 +630,7 @@ that is, $(F_J(y_J - x_J))_r = -h^{(r)}(x)$ for every $r = 1, \dots, k$. Applyin
 \]
 By the triangle inequality, $(1 - \theta)\|x\|_\infty \le \|\Phi(x)\|_\infty \le (1 + \theta)\|x\|_\infty$ for all $x \in V_0$, so $\|\Phi\| \le 1 + \theta$, $\|\Phi^{-1}\| \le (1 - \theta)^{-1}$, and $d(V, V_0) \le (1 + \theta)/(1 - \theta)$.
 
-Finally, since $V_0 = \ell_\infty^{S_0} \oplus_\infty \bigoplus_{r=1}^k{}_\infty \ker(g^{(r)}|_{S_r})$, part~(a) and Theorem~\ref{thm:codim1}(a) (applied to the normalized functional $g^{(r)}/\|g^{(r)}\|_1$ on $\ell_\infty^{S_r}$) yield
+Finally, since $V_0 = \ell_\infty^{S_0} \oplus_\infty \bigoplus_{r=1}^k{}_\infty \ker(g^{(r)}|_{S_r})$ has $\dim V_0 = N - k \ge 1$ (so $\lambda(V_0) \ge 1$), part~(a) and Theorem~\ref{thm:codim1}(a) (applied to the normalized functional $g^{(r)}/\|g^{(r)}\|_1$ on $\ell_\infty^{S_r}$ whenever $|S_r| \ge 2$; if $|S_r| = 1$, then $2 - 2\|g^{(r)}\|_\infty/\|g^{(r)}\|_1 = 0 \le \lambda(V_0)$ holds trivially) yield
 \[
   \lambda(V_0) = \max_{1 \le r \le k} \lambda\bigl(\ker(g^{(r)}|_{S_r})\bigr) \ge \max_{1 \le r \le k} \Biggl(2 - \frac{2\|g^{(r)}\|_\infty}{\|g^{(r)}\|_1}\Biggr),
 \]
@@ -623,37 +717,136 @@ Table~\ref{tab:octagons} displays numerical benchmarks for $O(s)$ across $s \in 
 \centering
 \caption{Exact invariants and distance bounds for the symmetric-octagon family $O(s) \subset \ell_\infty^4$.}
 \label{tab:octagons}
-\begin{tabular}{@{}cccccc@{}}
+\begin{tabular}{@{}ccccccc@{}}
 \toprule
-$s$ & $\lambda(O(s))$ & $L(O(s)^*)$ & $2/s$ & $\frac{\lambda}{2-\lambda}$ & $\frac{\lambda}{4-3\lambda}$ \\
+$s$ & $\lambda(O(s))$ & $L(O(s)^*)$ & $2/s$ & $\frac{\lambda}{2-\lambda}$ & $5 - \frac{4}{\lambda}$ & $\frac{\lambda}{4-3\lambda}$ \\
 \midrule
-$\sqrt{2} \approx 1.4142$ & $1.207107$ & $6.627417$ & $1.414214$ & $1.522408$ & $3.187673$ \\
-$1.5000$                  & $1.200000$ & $6.666667$ & $1.333333$ & $1.500000$ & $3.000000$ \\
-$1.6000$                  & $1.176471$ & $6.800000$ & $1.250000$ & $1.428571$ & $2.500000$ \\
-$1.8000$                  & $1.097561$ & $7.288889$ & $1.111111$ & $1.216216$ & $1.551724$ \\
-$2.0000$                  & $1.000000$ & $8.000000$ & $1.000000$ & $1.000000$ & $1.000000$ \\
+$\sqrt{2} \approx 1.4142$ & $1.207107$ & $6.627417$ & $1.414214$ & $1.522408$ & $1.686292$ & $3.187673$ \\
+$1.5000$                  & $1.200000$ & $6.666667$ & $1.333333$ & $1.500000$ & $1.666667$ & $3.000000$ \\
+$1.6000$                  & $1.176471$ & $6.800000$ & $1.250000$ & $1.428571$ & $1.600000$ & $2.500000$ \\
+$1.8000$                  & $1.097561$ & $7.288889$ & $1.111111$ & $1.216216$ & $1.355556$ & $1.551724$ \\
+$2.0000$                  & $1.000000$ & $8.000000$ & $1.000000$ & $1.000000$ & $1.000000$ & $1.000000$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{remark}[Quantitative Sharpness of $L(X) \le 6 + 2/d$]\label{rem:sharpness}
-Since $6 \le L(X) \le 8$ and $d(X, \ell_1^2) \in [1, 3/2]$ for every $2$-dimensional real Banach space $X$ (by Asplund's theorem), one might ask whether Theorem~\ref{thm:dim2}(a) could be strengthened to $L(X) \le 4 + 4/d(X, \ell_1^2)$ (which matches $L = 8$ at $d = 1$ and descends faster toward $L = 6$). This naive strengthening fails widely:
+\begin{remark}[Quantitative Sharpness of~\eqref{eq:self-perim} and~\eqref{eq:self-perim-lin}]\label{rem:sharpness}
+Since $6 \le L(X) \le 8$ and $d(X, \ell_1^2) \in [1, 3/2]$ for every $2$-dimensional real Banach space $X$~\cite{Asplund1960}, one might ask whether~\eqref{eq:self-perim-lin} ($L(X) \le 10 - 2d$, slope $-2$ at $d = 1$) could be strengthened further to $L(X) \le 4 + 4/d(X, \ell_1^2)$ (slope $-4$ at $d = 1$). This naive strengthening fails widely:
 \begin{itemize}[leftmargin=*]
-  \item For the asymmetric hexagon $K(a, b) := \conv\{\pm(1, 0), \pm(0, 1), \pm(a, b)\}$ with $0 < a \le b \le 1$ and $a + b > 1$, an exact edge calculation gives $L(K(a, b)) = 6 + 2(1 - a)/b$. At $(a, b) = (1/5, 17/20)$, one obtains $L(K) = 134/17 \approx 7.88235$, whereas numerical optimization over circumscribing parallelograms yields $d(K, \ell_1^2) \approx 1.04494$, so $4 + 4/d \approx 7.82797 < L(K) < 7.91398 \approx 6 + 2/d$.
-  \item Across $2{,}000$ randomly sampled centrally symmetric octagons satisfying the area constraint $ae + bc \le 1$, $145$ polygons violate $L(X) \le 4 + 4/d(X, \ell_1^2)$ (with overshoot up to $+0.0759$), whereas $0$ polygons violate Theorem~\ref{thm:dim2}(a) ($L(X) \le 6 + 2/d(X, \ell_1^2)$), confirming both the necessity of the larger constant $6$ and the universal validity of~\eqref{eq:self-perim}.
+  \item For the asymmetric hexagon $K(a, b) := \conv\{\pm(1, 0), \pm(0, 1), \pm(a, b)\}$ with $0 < a \le b \le 1$ and $a + b > 1$, an exact edge calculation gives $L(K(a, b)) = 6 + 2(1 - a)/b$. At $(a, b) = (1/5, 17/20)$, one obtains $L(K) = 134/17 \approx 7.88235$, whereas numerical optimization over circumscribing parallelograms yields $d(K, \ell_1^2) \approx 1.04494$, so
+  \[
+    4 + \frac{4}{d} \approx 7.82797 \;<\; L(K) \approx 7.88235 \;<\; 10 - 2d \approx 7.91012 \;<\; 6 + \frac{2}{d} \approx 7.91398.
+  \]
+  \item Across $2{,}000$ randomly sampled centrally symmetric octagons satisfying the area constraint $ae + bc \le 1$, $145$ polygons violate $L(X) \le 4 + 4/d(X, \ell_1^2)$ (with overshoot up to $+0.0759$), whereas $0$ polygons violate Theorem~\ref{thm:dim2}(a) ($L(X) \le 10 - 2d(X, \ell_1^2) \le 6 + 2/d(X, \ell_1^2)$), confirming both the tightness of the linear bound~\eqref{eq:self-perim-lin} and the universal validity of~\eqref{eq:self-perim}--\eqref{eq:self-perim-lin}.
 \end{itemize}
 \end{remark}
 
+\section{Proof of Theorem~\ref{thm:hyperoct}: Hyperoctahedral Truncated Cubes}\label{sec:hyperoct}
+
+We now determine the exact absolute projection constant and Banach--Mazur distance of the arbitrary-dimension, arbitrary-codimension hyperoctahedral truncated cubes $Q_m(s) \subset \ell_\infty^{m^2}$ via Rudin's averaging method~\cite{Rudin1962}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:hyperoct}]
+For $m = 2$, $Q_2(s) = O(s)$ is isometric to $O(2/s)$ for $s \in [1, \sqrt{2}]$, and the formula $\lambda(O(s)) = s/(s^2 - 2s + 2)$ is invariant under $s \mapsto 2/s$; hence the $m = 2$ case follows immediately from Theorem~\ref{thm:octagons}(a). Assume now that $m \ge 3$, set $K := m - 1 \ge 2$, and fix $s \in [1, 2]$.
+
+\emph{Step 1: Rudin averaging over the hyperoctahedral group $B_m$.} By definition of the norm on $Q_m(s)$, the embedding $J : Q_m(s) \hookrightarrow \ell_\infty^{m^2}$ is an isometry, where the $m^2$ coordinates of $z \in \ell_\infty^{m^2}$ are indexed as $z_i$ ($1 \le i \le m$), $z_{ij}^+$ ($1 \le i < j \le m$), and $z_{ij}^-$ ($1 \le i < j \le m$), corresponding to the functionals $e_i^*(x) = x_i$ and $(e_i^* \pm e_j^*)(x)/s$. By Lemma~\ref{lem:prelim}(a), $\lambda(Q_m(s)) = \lambda(J(Q_m(s)), \ell_\infty^{m^2})$.
+
+Let $B_m$ be the hyperoctahedral group of order $2^m m!$ acting on $\R^m$ by signed permutations $(g \cdot x)_i := \varepsilon_i x_{\sigma^{-1}(i)}$ ($\sigma \in S_m$, $\varepsilon \in \{\pm 1\}^m$). The set of $2m^2$ signed defining functionals
+\[
+  \mathcal{F} := \{\pm e_i^* : 1 \le i \le m\} \cup \Bigl\{\pm\frac{e_i^* \pm e_j^*}{s} : 1 \le i < j \le m\Bigr\} \subset (\R^m)^*
+\]
+is invariant under the contragredient action $(g \cdot \varphi)(x) := \varphi(g^{-1} \cdot x)$. Identifying $\ell_\infty^{m^2}$ isometrically with the space of odd functions on $\mathcal{F}$ (with supremum norm), the induced signed coordinate-permutation action $(\rho(g)z)_\varphi := z_{g^{-1} \cdot \varphi}$ defines a group homomorphism $\rho : B_m \to \operatorname{Isom}(\ell_\infty^{m^2})$ satisfying $\rho(g)J(x) = J(g \cdot x)$ for all $g \in B_m$ and $x \in \R^m$.
+
+Given any linear projection $P : \ell_\infty^{m^2} \to J(Q_m(s))$, its group average
+\[
+  \bar{P} := \frac{1}{|B_m|} \sum_{g \in B_m} \rho(g)^{-1} P \rho(g)
+\]
+is a $B_m$-equivariant linear projection onto $J(Q_m(s))$ satisfying $\|\bar{P}\| \le \|P\|$ (since each $\rho(g)$ is an isometry of $\ell_\infty^{m^2}$ preserving $J(Q_m(s))$).
+
+\emph{Step 2: Exact classification of $B_m$-equivariant projections.} Set $Q := J^{-1} \circ \bar{P} : \ell_\infty^{m^2} \to \R^m$, so that $Q(\rho(g)z) = g \cdot Q(z)$ for all $g \in B_m$. Write the first coordinate functional as
+\[
+  (Qz)_1 = \sum_{r=1}^m a_r z_r + \sum_{1 \le j < k \le m} \bigl(b_{jk}^+ z_{jk}^+ + b_{jk}^- z_{jk}^-\bigr).
+\]
+Applying equivariance to elements of the stabilizer $\operatorname{Stab}_{B_m}(e_1) \cong B_{m-1}$ (which fix $(Qz)_1$):
+\begin{itemize}[leftmargin=*]
+  \item Flipping the sign of a single coordinate $r \ge 2$ sends $z_r \mapsto -z_r$, forcing $a_r = 0$ for all $r \ge 2$.
+  \item Flipping the signs of both coordinates $j$ and $k$ ($2 \le j < k \le m$) sends $z_{jk}^\pm \mapsto -z_{jk}^\pm$, forcing $b_{jk}^+ = b_{jk}^- = 0$ for all $2 \le j < k \le m$.
+  \item Flipping the sign of coordinate $k \ge 2$ swaps $z_{1k}^+ \leftrightarrow z_{1k}^-$, forcing $b_{1k}^+ = b_{1k}^-$; permuting $\{2, \dots, m\}$ then shows all $b_{1k}^\pm$ coincide with a single constant $\beta \in \R$.
+\end{itemize}
+Setting $\alpha := a_1$ and applying coordinate transpositions $(1\ i) \in B_m$ (which map $z_{1i}^- \mapsto -z_{1i}^-$) uniquely determines $Q$ on every coordinate $i \in \{1, \dots, m\}$:
+\begin{equation}\label{eq:Qm-equiv}
+  (Qz)_i = \alpha z_i + \beta \sum_{k > i} \bigl(z_{ik}^+ + z_{ik}^-\bigr) + \beta \sum_{k < i} \bigl(z_{ki}^+ - z_{ki}^-\bigr).
+\end{equation}
+Evaluating on $z = J(x)$ gives $(Q(J(x)))_i = (\alpha + 2K\beta/s)x_i$, so $\bar{P} = J \circ Q$ is a projection onto $J(Q_m(s))$ if and only if
+\begin{equation}\label{eq:Qm-proj-id}
+  \alpha + \frac{2K}{s}\,\beta = 1.
+\end{equation}
+
+\emph{Step 3: Exact row $\ell_1$-norms and two-line universal lower bound.} The norm $\|\bar{P}\|_{\ell_\infty^{m^2} \to \ell_\infty^{m^2}}$ equals the maximum of the $\ell_1$-norms of the two $B_m$-orbits of rows of $\bar{P} = J \circ Q$:
+\begin{itemize}[leftmargin=*]
+  \item \emph{Type~I rows} ($(\bar{P}z)_i = (Qz)_i$): the $1 + 2K$ nonzero entries lie on distinct coordinates, giving
+  \[
+    R_1(\alpha, \beta) := |\alpha| + 2K|\beta|.
+  \]
+  \item \emph{Type~II rows} ($(\bar{P}z)_{ij}^\pm = ((Qz)_i \pm (Qz)_j)/s$, $1 \le i < j \le m$): in $((Qz)_i + (Qz)_j)/s$, the coordinates $z_i, z_j$ contribute $2|\alpha|/s$, the coordinate $z_{ij}^+$ doubles to $+2\beta/s$, the coordinate $z_{ij}^-$ cancels to $0$, and each of the $m - 2 = K - 1$ indices $k \notin \{i, j\}$ contributes $4$ disjoint entries of magnitude $|\beta|/s$. By $B_m$-symmetry the difference rows have the same norm, yielding
+  \[
+    R_2(\alpha, \beta) := \frac{2|\alpha| + \bigl(2 + 4(K - 1)\bigr)|\beta|}{s} = \frac{2|\alpha| + (4K - 2)|\beta|}{s}.
+  \]
+\end{itemize}
+Rewriting $R_2(\alpha, \beta)$ directly via~\eqref{eq:Qm-proj-id} yields the universal lower bound valid for \emph{every} $(\alpha, \beta) \in \R^2$ satisfying~\eqref{eq:Qm-proj-id}:
+\begin{align}
+  \|\bar{P}\| \ge R_2(\alpha, \beta)
+  &= \frac{2}{s}\,|\alpha| + \Bigl(2 - \frac{1}{K}\Bigr)\frac{2K}{s}\,|\beta| \nonumber \\
+  &\ge \min\Biggl(\frac{2}{s},\; 2 - \frac{1}{K}\Biggr)\Biggl(|\alpha| + \frac{2K}{s}\,|\beta|\Biggr) \nonumber \\
+  &\ge \min\Biggl(\frac{2}{s},\; 2 - \frac{1}{K}\Biggr)\Biggl(\alpha + \frac{2K}{s}\,\beta\Biggr)
+  = \min\Biggl(\frac{2}{s},\; 2 - \frac{1}{K}\Biggr). \label{eq:Qm-lower}
+\end{align}
+Taking the infimum over all projections $P : \ell_\infty^{m^2} \to J(Q_m(s))$ gives $\lambda(Q_m(s)) \ge \min(2/s,\, 2 - 1/K)$.
+
+\emph{Step 4: Matching upper bounds and proof of~\eqref{eq:Qm-exact}--\eqref{eq:Qm-dist}.} Notice that $2/s \le 2 - 1/K = (2K - 1)/K$ if and only if $s \ge 2K/(2K - 1) = s_m^*$.
+\begin{itemize}[leftmargin=*]
+  \item \emph{Hyperbola regime ($s_m^* \le s \le 2$).} Choosing $(\alpha, \beta) = (1, 0)$ satisfies~\eqref{eq:Qm-proj-id} (the coordinate projection $(Qz)_i = z_i$) and achieves $R_1(1, 0) = 1 \le 2/s = R_2(1, 0)$, so $\lambda(Q_m(s)) \le 2/s$. Combined with~\eqref{eq:Qm-lower}, $\lambda(Q_m(s)) = 2/s$.
+  \item \emph{Plateau regime ($1 \le s \le s_m^*$).} Choosing $(\alpha, \beta) = \bigl(0,\, s/(2K)\bigr)$ satisfies~\eqref{eq:Qm-proj-id} (the pure pair-average projection), giving $R_1\bigl(0, s/(2K)\bigr) = s$ and $R_2\bigl(0, s/(2K)\bigr) = 2 - 1/K$. Because $K \ge 2$, the identity $(2K - 1)^2 - 2K^2 = 2(K - 1)^2 - 1 \ge 1 > 0$ implies
+  \[
+    s \le s_m^* = \frac{2K}{2K - 1} < \frac{2K - 1}{K} = 2 - \frac{1}{K},
+  \]
+  so $R_1(0, s/(2K)) < R_2(0, s/(2K)) = 2 - 1/K$, proving $\lambda(Q_m(s)) = 2 - 1/K$.
+\end{itemize}
+This completes the proof of~\eqref{eq:Qm-exact}.
+
+For every $s \in [1, 2]$, we have $\frac{s}{2}[-1, 1]^m \subseteq B_{Q_m(s)} \subseteq [-1, 1]^m$, so $d(Q_m(s), \ell_\infty^m) \le 2/s$. On the other hand, Lemma~\ref{lem:prelim}(c) gives $\lambda(Q_m(s)) \le d(Q_m(s), \ell_\infty^m)$ since $\lambda(\ell_\infty^m) = 1$. Whenever $m \ge 3$ and $s \in [s_m^*, 2]$, part~(a) yields $\lambda(Q_m(s)) = 2/s$, forcing $d(Q_m(s), \ell_\infty^m) = 2/s$ and proving~\eqref{eq:Qm-dist}. Since $3(2K - 1) - 4K = 2K - 3 \ge 1 > 0$ for all $K \ge 2$, we have $s_m^* < 3/2$ for every $m \ge 3$. Thus for all $s \in (3/2, 2]$, setting $\lambda := \lambda(Q_m(s)) = 2/s \in [1, 4/3)$ gives $d(Q_m(s), \ell_\infty^m) = \lambda \le \lambda/(2 - \lambda) \le \lambda/(4 - 3\lambda)$.
+\end{proof}
+
+\begin{remark}[Continuum of Minimal Projections at the Phase Transition]
+In dimension $m = 2$, the two row-norm lines $R_1$ and $R_2$ cross at an interior parameter $\beta \in (0, s/2)$ throughout $s \in (1, 2)$, producing the smooth curve $\lambda(O(s)) = s/(s^2 - 2s + 2)$. For every $m \ge 3$, the separation $s_m^* < 2 - 1/(m-1)$ eliminates this interior crossing; at the exact critical parameter $s = s_m^*$, every convex combination $(\alpha, \beta) = \bigl(1 - t,\, t\,s_m^*/(2m - 2)\bigr)$ ($t \in [0, 1]$) has constant $R_2 = 2/s_m^* = 2 - 1/(m-1)$ while $R_1 = 1 + t(s_m^* - 1) \le s_m^* < R_2$, yielding a one-parameter family of distinct minimal $B_m$-equivariant projections. Table~\ref{tab:hyperoct} records exact invariants across dimensions $m \in \{3, 4, 5, 10\}$.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Exact phase-transition thresholds and invariants for $Q_m(s) \subset \ell_\infty^{m^2}$ ($m \ge 3$).}
+\label{tab:hyperoct}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$m$ & $\codim$ & $s_m^* = \frac{2m-2}{2m-3}$ & $\lambda(Q_m(1))$ & $d = \lambda$ ($s = 1.6$) & $d = \lambda$ ($s = 1.8$) \\
+\midrule
+$3$  & $6$  & $4/3 \approx 1.3333$  & $3/2 = 1.5000$        & $5/4 = 1.2500$ & $10/9 \approx 1.1111$ \\
+$4$  & $12$ & $6/5 = 1.2000$        & $5/3 \approx 1.6667$  & $5/4 = 1.2500$ & $10/9 \approx 1.1111$ \\
+$5$  & $20$ & $8/7 \approx 1.1429$  & $7/4 = 1.7500$        & $5/4 = 1.2500$ & $10/9 \approx 1.1111$ \\
+$10$ & $90$ & $18/17 \approx 1.0588$ & $17/9 \approx 1.8889$ & $5/4 = 1.2500$ & $10/9 \approx 1.1111$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Lean 4.16.0 Formalization and Axiom Audit}\label{sec:lean}
 
-To eliminate any possibility of algebraic sign errors or case-analysis gaps, all core algebraic, sum-of-squares, and discrete-analytic certificates underlying Theorems~\ref{thm:dim2}--\ref{thm:octagons} have been formalized in a standalone, zero-dependency Lean~4.16.0 project. All proofs are contained in \path{lean/BanachProjection.lean}, with an independent axiom audit in \path{lean/BanachProjection/Audit.lean}. Rational inequalities are cleared over $\Z$ with arbitrary positive scaling denominators $D, E > 0$, so every formal theorem applies simultaneously to all rational parameters (and hence to all real parameters by density).
+To eliminate any possibility of algebraic sign errors or case-analysis gaps, all core algebraic, sum-of-squares, and discrete-analytic certificates underlying Theorems~\ref{thm:dim2}--\ref{thm:hyperoct} have been formalized in a standalone, zero-dependency Lean~4.16.0 project. The main formalization file is \path{lean/BanachProjection.lean}, accompanied by an independent axiom audit in \path{lean/BanachProjection/Audit.lean}. Rational inequalities are cleared over $\Z$ with arbitrary positive scaling denominators $D, E > 0$, so every formal theorem applies simultaneously to all rational parameters (and hence to all real parameters by density).
 
-The entire project builds cleanly under \texttt{lake build} (exit code $0$, $0$ warnings, $0$ \texttt{sorry}) in under $15$ seconds. Every single one of the $22$ formalized theorems depends solely on \texttt{[propext, Quot.sound]} or \texttt{[propext]}---with zero \texttt{Classical.choice}, zero \texttt{Lean.ofReduceBool}, and zero custom axioms. Table~\ref{tab:lean} maps each manuscript result to its verified Lean~4 theorems.
+The entire project builds cleanly under \texttt{lake clean; lake build} (exit code $0$, zero warnings, zero \texttt{sorry}) in under $25$ seconds. Every single one of the $28$ formalized theorems depends solely on \texttt{[propext, Quot.sound]} or \texttt{[propext]}, with zero \texttt{Classical.choice}, zero \texttt{Lean.ofReduceBool}, and zero custom axioms. Table~\ref{tab:lean} maps each manuscript result to its verified Lean~4 theorems.
 
 \begin{table}[ht]
 \centering
 \footnotesize
-\caption{Summary of the $22$ verified theorems in \texttt{lean/BanachProjection.lean}.}
+\caption{Summary of the $28$ verified theorems in \texttt{lean/BanachProjection.lean}.}
 \label{tab:lean}
 \begin{tabular}{@{}lll@{}}
 \toprule
@@ -663,13 +856,17 @@ Lemma~\ref{lem:s1s2} ($s_1 + s_2 \le 3$) & \texttt{max\_area\_sum\_le\_three} & 
 Prop.~\ref{prop:quad-len} ($\gamma_2$ bound) & \texttt{quadrant\_perimeter\_algebra}, & \texttt{propext, Quot.sound} \\
                                             & \texttt{quadrant\_denom\_lower}, & \\
                                             & \texttt{quadrant\_perimeter\_bound} & \\
+Lemma~\ref{lem:rect-dist} (rect.\ ref.)     & \texttt{circumscribed\_rect\_bm\_bound} & \texttt{propext, Quot.sound} \\
 Eq.~\eqref{eq:cubic-cert} (cubic cert.)     & \texttt{cubic\_positivity\_identity}, & \texttt{propext, Quot.sound} \\
                                             & \texttt{cubic\_positivity\_certificate} & \\
-Thm.~\ref{thm:dim2}(a) ($L \le 6 + 2/d$)    & \texttt{self\_perimeter\_distance\_main\_ineq}, & \texttt{propext, Quot.sound} \\
-                                            & \texttt{self\_perimeter\_distance\_strict} & \\
-Thm.~\ref{thm:dim2}(b)--(c)                 & \texttt{trace\_duality\_2d\_bound}, & \texttt{propext, Quot.sound} \\
-                                            & \texttt{projection\_to\_bm\_rearrangement}, & \\
-                                            & \texttt{self\_perimeter\_to\_bm\_distance} & \\
+Thm.~\ref{thm:dim2}(a) ($L \le 6 + 2/d$,    & \texttt{self\_perimeter\_distance\_main\_ineq}, & \texttt{propext, Quot.sound} \\
+\quad $L \le 10 - 2d$, gap)                 & \texttt{self\_perimeter\_distance\_strict}, & \\
+                                            & \texttt{self\_perimeter\_linear\_bound}, & \\
+                                            & \texttt{linear\_bound\_strictly\_tighter\_than\_hyperbolic} & \\
+Thm.~\ref{thm:dim2}(b)--(c) ($5 - 4/\lambda$, & \texttt{trace\_duality\_2d\_bound}, & \texttt{propext, Quot.sound} \\
+\quad gap $\frac{16(\lambda-1)^2}{\lambda(4-3\lambda)}$) & \texttt{projection\_to\_bm\_rearrangement}, & \\
+                                            & \texttt{self\_perimeter\_to\_bm\_distance}, & \\
+                                            & \texttt{stronger\_2d\_bm\_bound\_and\_gap} & \\
 Thm.~\ref{thm:codim1} (codim.\ $1$)         & \texttt{codim1\_row\_lower\_bound}, & \texttt{propext, Quot.sound} \\
                                             & \texttt{codim1\_projection\_lower\_bound}, & \\
                                             & \texttt{codim1\_sharper\_than\_conj} & \\
@@ -681,28 +878,35 @@ Thm.~\ref{thm:octagons} ($O(s)$ family)     & \texttt{octagon\_denom\_pos}, & \t
                                             & \texttt{octagon\_projection\_matrix\_identities}, & \\
                                             & \texttt{octagon\_dist\_le\_codim1\_bound}, & \\
                                             & \texttt{octagon\_two\_minus\_lam\_pos} & \\
+Thm.~\ref{thm:hyperoct} ($Q_m(s)$ phase     & \texttt{hyperoctahedral\_Qm\_row2\_lower\_bound}, & \texttt{propext, Quot.sound} \\
+\quad transition \& chain)                  & \texttt{hyperoctahedral\_Qm\_phase\_and\_distance\_chain} & \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \FloatBarrier
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
+
+\bibitem{Asplund1960}
+E.~Asplund,
+\emph{Comparison between plane symmetric convex bodies and parallelograms},
+Math.\ Scand.\ \textbf{8} (1960), 171--180.
 
 \bibitem{BlatterCheney1974}
 J.~Blatter and E.~W.~Cheney,
 \emph{Minimal projections on hyperplanes in sequence spaces},
 Ann.\ Mat.\ Pura Appl.\ (4) \textbf{101} (1974), 215--227.
 
-\bibitem{ChalmersLewicki2010}
-B.~L.~Chalmers and G.~Lewicki,
-\emph{Three-dimensional subspace of $l_\infty^{(5)}$ with maximal projection constant},
-J.\ Funct.\ Anal.\ \textbf{257} (2009), 553--592.
-
 \bibitem{DeregowskaLewandowska2026}
 B.~Der\k{e}gowska and B.~Lewandowska,
 \emph{Projection constants and Banach--Mazur distance in codimension two},
 arXiv preprint \texttt{arXiv:2610.06141}, October 2026.
+
+\bibitem{DeregowskaLewandowska2026b}
+B.~Der\k{e}gowska and B.~Lewandowska,
+\emph{Linear stability in the finite-dimensional $P_\lambda$ problem near $\lambda = 1$},
+arXiv preprint \texttt{arXiv:2612.13590}, December 2026.
 
 \bibitem{Golab1932}
 S.~Go\l\k{a}b,
@@ -713,6 +917,11 @@ Trav.\ Acad.\ Mines Cracovie \textbf{6} (1932), 1--79.
 B.~Gr\"unbaum,
 \emph{Projection constants},
 Trans.\ Amer.\ Math.\ Soc.\ \textbf{95} (1960), 451--465.
+
+\bibitem{Rudin1962}
+W.~Rudin,
+\emph{Projections on invariant subspaces},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{13} (1962), 429--432.
 
 \bibitem{Rutovitz1965}
 D.~Rutovitz,

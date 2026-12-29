@@ -29,3 +29,9 @@ import BanachProjection
 #print axioms BanachProjection.octagon_two_minus_lam_pos
 #print axioms BanachProjection.diag_dominant_pivot_step
 #print axioms BanachProjection.perturbation_bm_stability
+#print axioms BanachProjection.circumscribed_rect_bm_bound
+#print axioms BanachProjection.self_perimeter_linear_bound
+#print axioms BanachProjection.linear_bound_strictly_tighter_than_hyperbolic
+#print axioms BanachProjection.stronger_2d_bm_bound_and_gap
+#print axioms BanachProjection.hyperoctahedral_Qm_row2_lower_bound
+#print axioms BanachProjection.hyperoctahedral_Qm_phase_and_distance_chain

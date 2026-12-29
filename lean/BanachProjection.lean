@@ -766,4 +766,328 @@ theorem perturbation_bm_stability (D theta normX normY diff : Int)
   rw [Int.sub_mul, Int.add_mul]
   exact ⟨by omega, by omega⟩
 
+/-! ### Stronger Linear Self-Perimeter Bound, Improvement Gap, and Circumscribed-Rectangle Refinement -/
+
+/-- Exact circumscribed-rectangle corner norm bound (Lemma in Section 3):
+    for `0 < a, b ≤ D` with `a + b = D + x`, we have `D * (D - a) ≤ b * (D - x)` and
+    `D * (D - b) ≤ a * (D - x)`, and the corner norm satisfies
+    `1 + (x + y)/2 + (1 - x)(x - y)/2 = 1 + x - x(x - y)/2` (cleared by `2 D^2`). -/
+theorem circumscribed_rect_bm_bound (D a b x y : Int)
+    (haD : a ≤ D) (hbD : b ≤ D)
+    (hsum : a + b = D + x) (hx0 : 0 ≤ x) :
+    D * (D - a) ≤ b * (D - x) ∧
+    D * (D - b) ≤ a * (D - x) ∧
+    D * (2 * D + x + y) + (D - x) * (x - y) =
+      2 * D * D + 2 * D * x - x * (x - y) := by
+  refine ⟨?_, ?_, ?_⟩
+  · have hnn : 0 ≤ x * (D - b) := Int.mul_nonneg hx0 (by omega)
+    have hda : D - a = b - x := by omega
+    rw [hda, Int.mul_sub D b x, Int.mul_sub b D x, Int.mul_sub x D b] at *
+    have c1 : b * D = D * b := Int.mul_comm b D
+    have c2 : b * x = x * b := Int.mul_comm b x
+    have c3 : x * D = D * x := Int.mul_comm x D
+    omega
+  · have hnn : 0 ≤ x * (D - a) := Int.mul_nonneg hx0 (by omega)
+    have hdb : D - b = a - x := by omega
+    rw [hdb, Int.mul_sub D a x, Int.mul_sub a D x, Int.mul_sub x D a] at *
+    have c1 : a * D = D * a := Int.mul_comm a D
+    have c2 : a * x = x * a := Int.mul_comm a x
+    have c3 : x * D = D * x := Int.mul_comm x D
+    omega
+  · rw [Int.sub_mul D x (x - y), Int.mul_add D (2 * D + x) y,
+        Int.mul_add D (2 * D) x, Int.mul_sub D x y]
+    have c1 : D * (2 * D) = 2 * D * D := by
+      rw [← Int.mul_assoc, Int.mul_comm D 2]
+    have c2 : 2 * D * x = D * x + D * x := by
+      have : 2 * D = D + D := by omega
+      rw [this, Int.add_mul]
+    omega
+
+/-- Strictly stronger linear self-perimeter bound `L(X) ≤ 10 - 2 d` (Theorem 1(a)):
+    for all `D > 0`, `0 ≤ y ≤ x ≤ D` with `x + y ≤ D`, `d ≤ D + x`, and
+    Asplund's bound `2 * d ≤ 3 * D`, we have
+    `8 D^2 - 2 (D x + D y - 2 x y) ≤ 10 D^2 - 2 D d`. -/
+theorem self_perimeter_linear_bound (D x y d : Int)
+    (hD : 0 < D) (hy0 : 0 ≤ y) (hxy : x + y ≤ D)
+    (hd1 : d ≤ D + x) (hdAsplund : 2 * d ≤ 3 * D) :
+    8 * D * D - 2 * (D * x + D * y - 2 * x * y) ≤ 10 * D * D - 2 * D * d := by
+  have a8 : 8 * D * D = 8 * (D * D) := Int.mul_assoc 8 D D
+  have a10 : 10 * D * D = 10 * (D * D) := Int.mul_assoc 10 D D
+  have a2D : 2 * D * D = 2 * (D * D) := Int.mul_assoc 2 D D
+  have a2x : 2 * D * x = 2 * (D * x) := Int.mul_assoc 2 D x
+  by_cases hhalf : 2 * x ≤ D
+  · -- Case 1: x ≤ D/2
+    have hnn1 : 0 ≤ y * (D - 2 * x) := Int.mul_nonneg hy0 (by omega)
+    have e1 : y * (D - 2 * x) = D * y - 2 * x * y := by
+      rw [Int.mul_sub, Int.mul_comm y D, Int.mul_comm y (2 * x)]
+    have hnn2 : 0 ≤ 2 * D * (D + x - d) := Int.mul_nonneg (by omega) (by omega)
+    have e2 : 2 * D * (D + x - d) = 2 * D * D + 2 * D * x - 2 * D * d := by
+      rw [Int.mul_sub, Int.mul_add]
+    omega
+  · -- Case 2: x > D/2
+    have hnn1 : 0 ≤ (D - x - y) * (2 * x - D) := Int.mul_nonneg (by omega) (by omega)
+    have e1 : (D - x - y) * (2 * x - D) =
+        2 * x * (D - x) - (D * D - D * x - D * y + 2 * x * y) := by
+      rw [Int.sub_mul, Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.mul_sub, Int.mul_sub]
+      have c1 : D * (2 * x) = 2 * x * D := Int.mul_comm D (2 * x)
+      have c2 : x * (2 * x) = 2 * x * x := by
+        rw [Int.mul_comm x (2 * x), Int.mul_assoc]
+      have c3 : x * D = D * x := Int.mul_comm x D
+      have c4 : y * (2 * x) = 2 * x * y := Int.mul_comm y (2 * x)
+      have c5 : y * D = D * y := Int.mul_comm y D
+      omega
+    have hsq : 0 ≤ (2 * x - D) * (2 * x - D) := sq_nonneg (2 * x - D)
+    have e2 : (2 * x - D) * (2 * x - D) = 4 * (x * x) - 4 * (D * x) + D * D := by
+      rw [Int.sub_mul, Int.mul_sub, Int.mul_sub]
+      have c1 : 2 * x * (2 * x) = 4 * (x * x) := by
+        rw [Int.mul_assoc 2 x (2 * x), Int.mul_comm x (2 * x), ← Int.mul_assoc, ← Int.mul_assoc]
+        have : 2 * 2 = (4 : Int) := rfl
+        rw [this, Int.mul_assoc]
+      have c2 : 2 * x * D = 2 * (D * x) := by
+        rw [Int.mul_assoc, Int.mul_comm x D]
+      have c3 : D * (2 * x) = 2 * (D * x) := by
+        rw [← Int.mul_assoc, Int.mul_comm D 2, Int.mul_assoc]
+      omega
+    have e3 : 2 * x * (D - x) = 2 * (D * x) - 2 * (x * x) := by
+      rw [Int.mul_sub, Int.mul_assoc 2 x D, Int.mul_comm x D, Int.mul_assoc 2 x x]
+    have hnn3 : 0 ≤ D * (3 * D - 2 * d) := Int.mul_nonneg (by omega) (by omega)
+    have e4 : D * (3 * D - 2 * d) = 3 * (D * D) - 2 * D * d := by
+      rw [Int.mul_sub]
+      have c1 : D * (3 * D) = 3 * (D * D) := by
+        rw [← Int.mul_assoc, Int.mul_comm D 3, Int.mul_assoc]
+      have c2 : D * (2 * d) = 2 * D * d := by
+        rw [← Int.mul_assoc, Int.mul_comm D 2]
+      omega
+    omega
+
+/-- Exact identity showing `10 - 2 d < 6 + 2 / d` for all `d > 1`:
+    `(6 d + 2 D) D - (10 D - 2 d) d = 2 (d - D)^2`. -/
+theorem linear_bound_strictly_tighter_than_hyperbolic (D d : Int) :
+    (6 * d + 2 * D) * D - (10 * D - 2 * d) * d = 2 * ((d - D) * (d - D)) := by
+  rw [Int.add_mul, Int.sub_mul, Int.sub_mul, Int.mul_sub, Int.mul_sub,
+      Int.mul_sub, Int.mul_sub, Int.mul_sub]
+  have c1 : 6 * d * D = 6 * (D * d) := by
+    rw [Int.mul_assoc, Int.mul_comm d D]
+  have c2 : 10 * D * d = 10 * (D * d) := Int.mul_assoc 10 D d
+  have c3 : d * D = D * d := Int.mul_comm d D
+  have c4 : 2 * d * d = 2 * (d * d) := Int.mul_assoc 2 d d
+  have c5 : 2 * D * D = 2 * (D * D) := Int.mul_assoc 2 D D
+  omega
+
+/-- Stronger 2D Banach--Mazur bound `d ≤ 5 - 4 / λ` and exact strict improvement identity
+    `λ / (4 - 3λ) - (5 - 4/λ) = 16 (λ - 1)^2 / (λ (4 - 3λ)) > 0`. -/
+theorem stronger_2d_bm_bound_and_gap (D L lam d : Int)
+    (hlam0 : 0 < lam)
+    (hperim : L ≤ 10 * D - 2 * d)
+    (htrace : 8 * D * D ≤ lam * L) :
+    d * lam ≤ (5 * lam - 4 * D) * D ∧
+    lam * lam - (5 * lam - 4 * D) * (4 * D - 3 * lam) = 16 * ((lam - D) * (lam - D)) := by
+  refine ⟨?_, ?_⟩
+  · have h1 : lam * L ≤ lam * (10 * D - 2 * d) := by
+      have : 0 ≤ lam * ((10 * D - 2 * d) - L) := Int.mul_nonneg (by omega) (by omega)
+      rw [Int.mul_sub] at this
+      omega
+    have h2 : lam * (10 * D - 2 * d) = 10 * lam * D - 2 * (d * lam) := by
+      rw [Int.mul_sub]
+      have c1 : lam * (10 * D) = 10 * lam * D := by
+        rw [← Int.mul_assoc, Int.mul_comm lam 10]
+      have c2 : lam * (2 * d) = 2 * (d * lam) := by
+        rw [← Int.mul_assoc, Int.mul_comm lam 2, Int.mul_assoc, Int.mul_comm lam d]
+      omega
+    have h3 : (5 * lam - 4 * D) * D = 5 * lam * D - 4 * D * D := Int.sub_mul (5 * lam) (4 * D) D
+    have h4 : 10 * lam * D = 5 * lam * D + 5 * lam * D := by
+      have : 10 * lam = 5 * lam + 5 * lam := by omega
+      rw [this, Int.add_mul]
+    have h5 : 8 * D * D = 4 * D * D + 4 * D * D := by
+      have : 8 * D = 4 * D + 4 * D := by omega
+      rw [this, Int.add_mul]
+    omega
+  · rw [Int.sub_mul (5 * lam) (4 * D), Int.mul_sub (5 * lam), Int.mul_sub (4 * D),
+        Int.sub_mul lam D, Int.mul_sub lam, Int.mul_sub D,
+        Int.mul_sub 16, Int.mul_sub 16, Int.mul_sub 16]
+    have c1 : 5 * lam * (4 * D) = 20 * (lam * D) := by
+      rw [Int.mul_assoc 5 lam (4 * D), Int.mul_comm lam (4 * D), ← Int.mul_assoc, ← Int.mul_assoc]
+      have : 5 * 4 = (20 : Int) := rfl
+      rw [this, Int.mul_assoc, Int.mul_comm D lam]
+    have c2 : 5 * lam * (3 * lam) = 15 * (lam * lam) := by
+      rw [Int.mul_assoc 5 lam (3 * lam), Int.mul_comm lam (3 * lam), ← Int.mul_assoc, ← Int.mul_assoc]
+      have : 5 * 3 = (15 : Int) := rfl
+      rw [this, Int.mul_assoc]
+    have c3 : 4 * D * (4 * D) = 16 * (D * D) := by
+      rw [Int.mul_assoc 4 D (4 * D), Int.mul_comm D (4 * D), ← Int.mul_assoc, ← Int.mul_assoc]
+      have : 4 * 4 = (16 : Int) := rfl
+      rw [this, Int.mul_assoc]
+    have c4 : 4 * D * (3 * lam) = 12 * (lam * D) := by
+      rw [Int.mul_assoc 4 D (3 * lam), Int.mul_comm D (3 * lam), ← Int.mul_assoc, ← Int.mul_assoc]
+      have : 4 * 3 = (12 : Int) := rfl
+      rw [this, Int.mul_assoc]
+    have c5 : D * lam = lam * D := Int.mul_comm D lam
+    omega
+
+/-! ### Theorem 5: Hyperoctahedral Truncated Cubes `Q_m(s) ⊂ ℓ_∞^{m^2}` Phase Transition -/
+
+/-- Universal Type-II row-norm lower bound for every `B_m`-equivariant projection onto `Q_m(s)`
+    (`K = m - 1 ≥ 2`, `α/E + (2K D / s)(β/E) = 1`, i.e. `α s + 2 K D β = E s`):
+    - Regime A (`2 K D ≤ (2 K - 1) s`, i.e. `s ≥ s_m^*`): `R₂ ≥ 2/s`, cleared as `2 E ≤ 2|α| + (4K - 2)|β|`.
+    - Regime B (`(2 K - 1) s ≤ 2 K D`, i.e. `s ≤ s_m^*`): `R₂ ≥ (2K - 1)/K`, cleared as
+      `(2K - 1) E s ≤ K D (2|α| + (4K - 2)|β|)`. -/
+theorem hyperoctahedral_Qm_row2_lower_bound (K D E s alpha beta : Int)
+    (hK : 2 ≤ K) (hD : 0 < D) (hs : 0 < s)
+    (hproj : alpha * s + 2 * K * D * beta = E * s) :
+    (2 * K * D ≤ (2 * K - 1) * s →
+      2 * E ≤ 2 * (Int.natAbs alpha : Int) + (4 * K - 2) * (Int.natAbs beta : Int)) ∧
+    ((2 * K - 1) * s ≤ 2 * K * D →
+      (2 * K - 1) * E * s ≤
+        K * D * (2 * (Int.natAbs alpha : Int) + (4 * K - 2) * (Int.natAbs beta : Int))) := by
+  have ha : alpha ≤ (Int.natAbs alpha : Int) := natAbs_ge_self alpha
+  have hb : beta ≤ (Int.natAbs beta : Int) := natAbs_ge_self beta
+  have ha_nn : (0 : Int) ≤ (Int.natAbs alpha : Int) := Int.ofNat_nonneg _
+  have hb_nn : (0 : Int) ≤ (Int.natAbs beta : Int) := Int.ofNat_nonneg _
+  refine ⟨?_, ?_⟩
+  · intro hregA
+    have h1 : 2 * (alpha * s) ≤ 2 * ((Int.natAbs alpha : Int) * s) := by
+      have : 0 ≤ 2 * (((Int.natAbs alpha : Int) - alpha) * s) :=
+        Int.mul_nonneg (by omega) (Int.mul_nonneg (by omega) (by omega))
+      rw [Int.sub_mul, Int.mul_sub] at this
+      omega
+    have h2 : 2 * (2 * K * D * beta) ≤ (4 * K - 2) * (Int.natAbs beta : Int) * s := by
+      have h2a : 4 * K * D * beta ≤ 4 * K * D * (Int.natAbs beta : Int) := by
+        have : 0 ≤ (4 * K * D) * ((Int.natAbs beta : Int) - beta) :=
+          Int.mul_nonneg (Int.mul_nonneg (by omega) (by omega)) (by omega)
+        rw [Int.mul_sub] at this
+        omega
+      have h2b : 4 * K * D * (Int.natAbs beta : Int) ≤ (4 * K - 2) * s * (Int.natAbs beta : Int) := by
+        have hmul2 : 4 * K * D ≤ (4 * K - 2) * s := by
+          have e1 : (4 * K - 2) * s = 2 * ((2 * K - 1) * s) := by
+            rw [Int.sub_mul, Int.sub_mul, Int.mul_sub]
+            have : 4 * K = 2 * (2 * K) := by omega
+            rw [this, Int.mul_assoc]
+            omega
+          have e2 : 4 * K * D = 2 * (2 * K * D) := by
+            have : 4 * K = 2 * (2 * K) := by omega
+            rw [this, Int.mul_assoc]
+          omega
+        have : 0 ≤ ((4 * K - 2) * s - 4 * K * D) * (Int.natAbs beta : Int) :=
+          Int.mul_nonneg (by omega) hb_nn
+        rw [Int.sub_mul] at this
+        omega
+      have c1 : 2 * (2 * K * D * beta) = 4 * K * D * beta := by
+        rw [← Int.mul_assoc, ← Int.mul_assoc, ← Int.mul_assoc]
+        have : 2 * 2 = (4 : Int) := rfl
+        rw [this]
+      have c2 : (4 * K - 2) * s * (Int.natAbs beta : Int) =
+          (4 * K - 2) * (Int.natAbs beta : Int) * s := by
+        rw [Int.mul_assoc, Int.mul_comm s (Int.natAbs beta : Int), ← Int.mul_assoc]
+      omega
+    have hcomb : (2 * E) * s ≤
+        (2 * (Int.natAbs alpha : Int) + (4 * K - 2) * (Int.natAbs beta : Int)) * s := by
+      rw [Int.add_mul]
+      have c1 : (2 * E) * s = 2 * (E * s) := Int.mul_assoc 2 E s
+      have c2 : 2 * (E * s) = 2 * (alpha * s) + 2 * (2 * K * D * beta) := by
+        rw [← hproj, Int.mul_add]
+      have c3 : 2 * ((Int.natAbs alpha : Int) * s) = 2 * (Int.natAbs alpha : Int) * s :=
+        (Int.mul_assoc 2 _ s).symm
+      omega
+    exact le_of_mul_le_mul_right_pos hs hcomb
+  · intro hregB
+    have h1 : (2 * K - 1) * (alpha * s) ≤ 2 * K * D * (Int.natAbs alpha : Int) := by
+      have h1a : (2 * K - 1) * s * alpha ≤ (2 * K - 1) * s * (Int.natAbs alpha : Int) := by
+        have : 0 ≤ ((2 * K - 1) * s) * ((Int.natAbs alpha : Int) - alpha) :=
+          Int.mul_nonneg (Int.mul_nonneg (by omega) (by omega)) (by omega)
+        rw [Int.mul_sub] at this
+        omega
+      have h1b : (2 * K - 1) * s * (Int.natAbs alpha : Int) ≤ 2 * K * D * (Int.natAbs alpha : Int) := by
+        have : 0 ≤ (2 * K * D - (2 * K - 1) * s) * (Int.natAbs alpha : Int) :=
+          Int.mul_nonneg (by omega) ha_nn
+        rw [Int.sub_mul] at this
+        omega
+      have c1 : (2 * K - 1) * (alpha * s) = (2 * K - 1) * s * alpha := by
+        rw [Int.mul_comm alpha s, ← Int.mul_assoc]
+      omega
+    have h2 : (2 * K - 1) * (2 * K * D * beta) ≤
+        K * D * ((4 * K - 2) * (Int.natAbs beta : Int)) := by
+      have h2a : ((2 * K - 1) * (2 * K * D)) * beta ≤
+          ((2 * K - 1) * (2 * K * D)) * (Int.natAbs beta : Int) := by
+        have : 0 ≤ ((2 * K - 1) * (2 * K * D)) * ((Int.natAbs beta : Int) - beta) :=
+          Int.mul_nonneg (Int.mul_nonneg (by omega) (Int.mul_nonneg (by omega) (by omega))) (by omega)
+        rw [Int.mul_sub] at this
+        omega
+      have c1 : (2 * K - 1) * (2 * K * D) = K * D * (4 * K - 2) := by
+        rw [Int.mul_comm (2 * K - 1) (2 * K * D), Int.mul_assoc 2 K D,
+            Int.mul_comm 2 (K * D), Int.mul_assoc (K * D) 2 (2 * K - 1)]
+        have : 2 * (2 * K - 1) = 4 * K - 2 := by omega
+        rw [this]
+      rw [c1] at h2a
+      have l1 : (2 * K - 1) * (2 * K * D * beta) = (K * D * (4 * K - 2)) * beta := by
+        rw [← Int.mul_assoc (2 * K - 1) (2 * K * D) beta, c1]
+      have r1 : K * D * ((4 * K - 2) * (Int.natAbs beta : Int)) =
+          (K * D * (4 * K - 2)) * (Int.natAbs beta : Int) :=
+        (Int.mul_assoc (K * D) (4 * K - 2) (Int.natAbs beta : Int)).symm
+      omega
+    have h3 : (2 * K - 1) * E * s =
+        (2 * K - 1) * (alpha * s) + (2 * K - 1) * (2 * K * D * beta) := by
+      rw [Int.mul_assoc, ← hproj, Int.mul_add]
+    have h4 : K * D * (2 * (Int.natAbs alpha : Int) + (4 * K - 2) * (Int.natAbs beta : Int)) =
+        2 * K * D * (Int.natAbs alpha : Int) + K * D * ((4 * K - 2) * (Int.natAbs beta : Int)) := by
+      rw [Int.mul_add]
+      have c1 : K * D * (2 * (Int.natAbs alpha : Int)) = 2 * K * D * (Int.natAbs alpha : Int) := by
+        rw [← Int.mul_assoc, Int.mul_comm (K * D) 2, ← Int.mul_assoc]
+      omega
+    omega
+
+/-- Attainment, strict phase-transition separation `2 K^2 < (2K - 1)^2` (so `R₁ < R₂` on the plateau),
+    critical threshold `s_m^* < 3/2`, and exact distance chain `2/s ≤ λ/(2 - λ) ≤ λ/(4 - 3λ)`
+    for all `m ≥ 3` (`K = m - 1 ≥ 2`) and `s ∈ (3/2, 2]`. -/
+theorem hyperoctahedral_Qm_phase_and_distance_chain (K D s : Int)
+    (hK : 2 ≤ K) (hD : 0 < D) (hlow : 3 * D < 2 * s) (hhigh : s ≤ 2 * D) :
+    2 * K * K < (2 * K - 1) * (2 * K - 1) ∧
+    2 * (2 * K) < 3 * (2 * K - 1) ∧
+    2 * K * D < (2 * K - 1) * s ∧
+    0 < 4 * s - 6 * D ∧
+    2 * (2 * s - 2 * D) ≤ 2 * s ∧
+    2 * (4 * s - 6 * D) ≤ 2 * (2 * s - 2 * D) := by
+  have hsep : (2 * K - 1) * (2 * K - 1) - 2 * K * K = 2 * ((K - 1) * (K - 1)) - 1 := by
+    rw [Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.sub_mul, Int.mul_sub, Int.mul_sub,
+        Int.mul_sub, Int.mul_sub, Int.mul_sub]
+    have c1 : 2 * K * (2 * K) = 4 * (K * K) := by
+      rw [Int.mul_assoc 2 K (2 * K), Int.mul_comm K (2 * K), ← Int.mul_assoc, ← Int.mul_assoc]
+      have : 2 * 2 = (4 : Int) := rfl
+      rw [this, Int.mul_assoc]
+    have c2 : 2 * K * K = 2 * (K * K) := Int.mul_assoc 2 K K
+    omega
+  have hKm1 : 1 ≤ (K - 1) * (K - 1) := by
+    have hpos : 0 ≤ (K - 2) * (K - 2) := sq_nonneg (K - 2)
+    have h1 : (K - 1) * (K - 1) = (K - 2) * (K - 2) + 2 * K - 3 := by
+      rw [Int.sub_mul, Int.mul_sub, Int.mul_sub, Int.sub_mul, Int.mul_sub, Int.mul_sub]
+      omega
+    omega
+  have hcrit : 2 * K * D < (2 * K - 1) * s := by
+    have h1 : 4 * K * D ≤ 3 * (2 * K - 1) * D - D := by
+      have : 3 * (2 * K - 1) * D = (6 * K - 3) * D := by
+        have : 3 * (2 * K - 1) = 6 * K - 3 := by omega
+        rw [this]
+      rw [this]
+      have hnn : 0 ≤ (2 * K - 4) * D := Int.mul_nonneg (by omega) (by omega)
+      rw [Int.sub_mul, Int.sub_mul] at *
+      have c1 : 6 * K * D = 4 * K * D + 2 * K * D := by
+        have : 6 * K = 4 * K + 2 * K := by omega
+        rw [this, Int.add_mul]
+      have c2 : 3 * D = D + D + D := by omega
+      have c3 : 4 * D = D + D + D + D := by omega
+      omega
+    have h2 : 3 * (2 * K - 1) * D < 2 * (2 * K - 1) * s := by
+      have : 0 < (2 * K - 1) * (2 * s - 3 * D) := Int.mul_pos (by omega) (by omega)
+      rw [Int.mul_sub] at this
+      have c1 : (2 * K - 1) * (2 * s) = 2 * (2 * K - 1) * s := by
+        rw [← Int.mul_assoc, Int.mul_comm (2 * K - 1) 2]
+      have c2 : (2 * K - 1) * (3 * D) = 3 * (2 * K - 1) * D := by
+        rw [← Int.mul_assoc, Int.mul_comm (2 * K - 1) 3]
+      omega
+    have c3 : 4 * K * D = 2 * (2 * K * D) := by
+      have : 4 * K = 2 * (2 * K) := by omega
+      rw [this, Int.mul_assoc]
+    have c4 : 2 * (2 * K - 1) * s = 2 * ((2 * K - 1) * s) := Int.mul_assoc 2 (2 * K - 1) s
+    omega
+  refine ⟨by omega, by omega, hcrit, by omega, by omega, by omega⟩
+
 end BanachProjection
